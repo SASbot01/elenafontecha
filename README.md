@@ -1,6 +1,11 @@
 # Elena Fontecha · web con VSL y autodiagnóstico
 
-Embudo de **Elena Fontecha** (desarrollo personal y liderazgo, integrados). Un solo camino:
+Dos webs en el mismo dominio:
+
+- **`/`, la web larga:** explica el Método CENTRO con detalle (para quien quiere saber más antes de decidir; va en la bio de Instagram). Es la web tal como estaba el 24-nov, antes de recortarla a embudo, con la VSL alojada y el teléfono obligatorio. Código en `src/larga/` (página, textos, autodiagnóstico y estilos propios; las preguntas son las de `src/elena/diagnostico.js`, que es la fuente única). Sus leads entran con origen «Web larga».
+- **`/metodocentro/`, el embudo corto:** el que se entrega con los anuncios, los imanes y YouTube. Se describe a continuación.
+
+El embudo corto (`/metodocentro/`) tiene un solo camino:
 
 1. **Landing:** titular, el vídeo (una única VSL) y **un botón**, «Hacer el autodiagnóstico», repetido debajo de cada bloque.
 2. **Autodiagnóstico:** a pantalla completa, una pregunta por pantalla (dirección propia: `/#autodiagnostico`). Capta el lead.
@@ -36,7 +41,8 @@ Es una web estática (Vite + React): se despliega tal cual en Vercel, sin variab
 | Un botón más tras el formulario, por rama: reservar en Calendly o entrar en Skool (`SIGUIENTE_PASO`; por defecto, ninguno) | `src/elena/contenido.js` |
 | La franja «Trayectoria» y sus logos (`TRAYECTORIA`) | `src/elena/contenido.js` y `public/elena/logos/` |
 | Preguntas, ramas y clasificación del autodiagnóstico | `src/elena/diagnostico.js` |
-| Estructura de la página | `src/ElenaValor.jsx` |
+| Estructura del embudo (`/metodocentro/`) | `src/ElenaValor.jsx` y `metodocentro/index.html` |
+| La web larga (`/`): estructura, textos, autodiagnóstico y estilos | `src/larga/` e `index.html` |
 | El Método CENTRO (letras, textos) y su rueda (hoy solo en la formación gratis) | `src/elena/contenido.js` (`CENTRO`) y `src/elena/Rueda.jsx` |
 | Landing de la formación gratis (`/formacion-gratis/`, lleva a Skool al enviar) | `src/FormacionGratis.jsx` y `formacion-gratis/index.html` |
 | El asistente, la lectura y la agenda | `src/elena/Autodiagnostico.jsx` (textos de las lecturas en `diagnostico.js`) |
