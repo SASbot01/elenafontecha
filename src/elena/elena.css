@@ -412,6 +412,47 @@
 .ef-agenda__pie{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-top:12px; }
 .ef-agenda__pie a{ font-size:13px; color:var(--apagado); text-decoration:underline; text-underline-offset:2px; }
 
+/* ── «¿Quién decide realmente cómo vives?» (Decide.jsx) ──────────────────── */
+/* La dimensión, encima de cada afirmación */
+.ef-dec__donde{ margin:0 0 14px; font-size:14.5px; line-height:1.5; color:var(--tinta-2); }
+.ef-dec__donde span{ display:block; margin-bottom:4px; font-size:11.5px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:var(--burdeos); }
+/* Del 1 al 5: el número, en su círculo, y la etiqueta de ese número */
+.ef-opt--escala{ align-items:center; }
+.ef-opt__num{
+  flex:none; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--linea-2);
+  display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:var(--burdeos);
+  transition:border-color .15s, background .15s, color .15s;
+}
+.ef-opt--escala:hover .ef-opt__num{ border-color:var(--burdeos); }
+.ef-opt--escala.is-sel .ef-opt__num{ background:var(--burdeos); border-color:var(--burdeos); color:#fff; }
+.ef-dec__nav{ margin-top:6px; }
+/* El resultado: total, tramo y las cuatro dimensiones */
+.ef-dec__total{ margin:6px 0 18px; }
+.ef-dec__total .ef-mini{ margin-bottom:2px; }
+.ef-dec__num{ margin:0; line-height:1; color:var(--apagado); font-size:22px; font-weight:300; }
+.ef-dec__num strong{ font-size:clamp(56px,9vw,76px); font-weight:300; letter-spacing:-0.04em; color:var(--burdeos); }
+.ef-dec__dims{ margin-top:34px; padding-top:28px; border-top:1px solid var(--linea); }
+.ef-dec__dims > .ef-mini{ margin-bottom:16px; }
+.ef-dec__dims ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:22px 32px; }
+.ef-dec__dim{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.ef-dec__dn{ margin:0; font-size:16.5px; font-weight:600; color:var(--tinta); }
+.ef-dec__dp{ margin:0; font-size:16.5px; font-weight:600; color:var(--burdeos); white-space:nowrap; }
+.ef-dec__dp span{ font-weight:400; font-size:13.5px; color:var(--apagado); }
+.ef-dec__barra{ height:5px; margin-top:8px; background:var(--linea); border-radius:3px; overflow:hidden; }
+.ef-dec__barra span{ display:block; height:100%; background:var(--burdeos); border-radius:3px; }
+.ef-dec__dq{ margin:8px 0 0; font-size:13.5px; line-height:1.5; color:var(--tinta-2); }
+.ef-dec__dims li.is-baja .ef-dec__barra{ background:var(--rosa-2); }
+.ef-dec__dims .ef-res__dim{ margin-top:22px; }
+/* «¿Y ahora?», con su firma, y la nota final */
+.ef-dec__carta{ margin-top:12px; }
+.ef-dec__firma{ margin:16px 0 0; font-size:15.5px; color:var(--apagado); }
+.ef-dec__sobre{ margin:28px 0 0; font-size:12.5px; line-height:1.65; color:var(--apagado); }
+.ef-dec__sobre strong{ font-weight:700; color:var(--tinta-2); }
+@media (max-width:640px){
+  .ef-dec__dims ul{ grid-template-columns:1fr; gap:20px; }
+  .ef-dec__donde{ font-size:14px; }
+}
+
 /* ── Autodiagnóstico a pantalla completa (paso 2 del embudo) ─────────────── */
 .ef-quiz{ padding:22px 0 64px; min-height:calc(100svh - 110px); }
 .ef-quiz__in{ max-width:780px; }

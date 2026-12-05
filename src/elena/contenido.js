@@ -68,16 +68,20 @@ export const PREGUNTA_GANCHO = '¿Sigo queriendo la vida que estoy construyendo 
 
 // El único botón de la landing, repetido debajo de cada bloque.
 export const CTA = 'Hacer el autodiagnóstico'
-export const CTA_BAJO = 'Para ti o para tu equipo · Unos cinco minutos'
+export const CTA_BAJO = '12 preguntas · Unos cinco minutos'
 
 // Qué se lleva quien responde el autodiagnóstico (bloque 1 de la landing).
+// Los dos primeros salen del PDF de Elena («4 dimensiones para que te veas con
+// claridad. Sin juicios, sin respuestas correctas», «una foto del momento»).
 export const TE_LLEVAS = [
-  ['Una lectura de tu momento', 'Según lo que respondas, para ti o para tu equipo o tu empresa. Es una foto, no una sentencia.'],
-  ['Por dónde empezar', 'Tu punto de partida en el Método CENTRO: cuál de sus seis pasos te pide más atención ahora.'],
+  ['Cuatro dimensiones para verte con claridad', 'Tu tiempo, tus decisiones, tu voz y tu dirección. Sin juicios, sin respuestas correctas.'],
+  ['Tu resultado, al momento', 'Tu puntuación en cada dimensión y lo que dice de ti. Es una foto del momento, no una sentencia.'],
   ['Elena lo lee personalmente', 'No es un algoritmo: tus respuestas las lee ella. Y en menos de 24 horas su equipo se pone en contacto contigo.'],
 ]
 
-// Las preguntas del autodiagnóstico (con sus ramas) viven en ./diagnostico.js.
+// Las preguntas del autodiagnóstico del embudo («¿Quién decide realmente cómo
+// vives?») viven en ./decide.js. Las del autodiagnóstico con ramas (web larga
+// y formación gratis), en ./diagnostico.js.
 
 export const PARA_TI = [
   'Tienes una trayectoria consolidada y responsabilidades de liderazgo.',

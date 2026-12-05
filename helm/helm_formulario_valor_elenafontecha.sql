@@ -2,14 +2,19 @@
 --
 -- La web vive FUERA de HELM, en el repo SASbot01/elenafontecha (como las de
 -- detrasdecamara.org o sergiofilm). Este archivo lo GENERA su
--- scripts/gen-form-valor-elena.mjs a partir de src/elena/diagnostico.js: no
--- lo edites a mano; cambia las preguntas allí, vuelve a lanzar el script y
--- copia la salida (helm/helm_formulario_valor_elenafontecha.sql) aquí.
+-- scripts/gen-form-valor-elena.mjs a partir de src/elena/diagnostico.js y
+-- src/elena/decide.js: no lo edites a mano; cambia las preguntas allí, vuelve
+-- a lanzar el script y copia la salida
+-- (helm/helm_formulario_valor_elenafontecha.sql) aquí.
 --
--- Dos formularios, uno por rama de la puerta («Para mí» / «Para mi equipo o
--- mi empresa»), los dos al embudo «Funnel 1», cada uno por su
--- etapa de entrada. La página manda {slug:'elenafontecha',
--- form:'valor' | 'valor-empresa', ...} a https://helm.s4sf.net/api/formularios, que descarta toda
+-- Tres formularios, los tres al embudo «Funnel 1»:
+--   · valor y valor-empresa: uno por rama de la puerta («Para mí» / «Para mi
+--     equipo o mi empresa») del autodiagnóstico con ramas (web larga y
+--     formación gratis), cada uno por su etapa de entrada.
+--   · decide: el del embudo corto (/metodocentro/), su lead magnet «¿Quién
+--     decide realmente cómo vives?». Entra por «Lead · persona».
+-- La página manda {slug:'elenafontecha', form:'valor' | 'valor-empresa' |
+-- 'decide', ...} a https://helm.s4sf.net/api/formularios, que descarta toda
 -- clave que el formulario no declare. Los datos de contacto (nombre, correo,
 -- teléfono, empresa) no van como campos: viven en la ficha del contacto.
 --
@@ -446,5 +451,222 @@ begin
          active = true, pipeline_id = excluded.pipeline_id, stage_key = excluded.stage_key,
          booked_stage_key = excluded.booked_stage_key, updated_at = now();
 
-  raise notice '[HELM] Autodiagnóstico de Elena Fontecha listo (valor + valor-empresa).';
+  -- ── Autodiagnóstico · ¿Quién decide realmente cómo vives? (decide) → «Funnel 1» / lead_persona ──
+  select id into v_pipeline from crm_pipelines
+   where client_id = v_client and name = 'Funnel 1' limit 1;
+  if v_pipeline is null then
+    raise notice '[HELM] Elena no tiene el embudo Funnel 1: decide queda sin embudo.';
+  end if;
+  insert into helm_forms (client_id, slug, title, description, fields, active, pipeline_id, stage_key, booked_stage_key)
+  values (
+    v_client, 'decide', 'Autodiagnóstico · ¿Quién decide realmente cómo vives?',
+    'Embudo de la web de Elena (/metodocentro/, repo SASbot01/elenafontecha): su lead magnet «¿Quién decide realmente cómo vives?» hecho formulario. Doce afirmaciones en cuatro dimensiones (tu tiempo, tus decisiones, tu voz, tu dirección), cada una del 1 al 5. Al enviar se calculan los cuatro subtotales (sobre 15), el total (sobre 60) y el resultado que le toca. Entra en «Funnel 1», etapa «Lead · persona».',
+    $json$[
+  {
+    "key": "tiempo_1",
+    "label": "Tu tiempo 1 · Cuando miro mi agenda de esta semana, la proporción de cosas que yo elegiría poner ahí es…",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · Casi ninguna",
+      "2 · Pocas",
+      "3 · Algunas",
+      "4 · Bastantes",
+      "5 · La mayoría"
+    ]
+  },
+  {
+    "key": "tiempo_2",
+    "label": "Tu tiempo 2 · Cuando digo que no a algo, lo hago porque realmente no quiero hacerlo, no porque no tenga tiempo.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · Casi nunca",
+      "2 · Pocas veces",
+      "3 · A veces",
+      "4 · Con frecuencia",
+      "5 · Casi siempre"
+    ]
+  },
+  {
+    "key": "tiempo_3",
+    "label": "Tu tiempo 3 · Hay actividades en mi semana que me generan energía, no solo obligación.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · No las identifico",
+      "2 · Muy pocas",
+      "3 · Algunas",
+      "4 · Varias",
+      "5 · Sí, claramente"
+    ]
+  },
+  {
+    "key": "decisiones_1",
+    "label": "Tus decisiones 1 · Cuando tomo una decisión importante, el criterio principal es lo que yo quiero, no lo que se espera de mí.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · Casi nunca",
+      "2 · Pocas veces",
+      "3 · A veces",
+      "4 · Con frecuencia",
+      "5 · Casi siempre"
+    ]
+  },
+  {
+    "key": "decisiones_2",
+    "label": "Tus decisiones 2 · Reconozco con facilidad qué decisiones tomo por convicción y cuáles por evitar conflicto o decepcionar a alguien.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · No lo distingo",
+      "2 · Con dificultad",
+      "3 · A veces",
+      "4 · Bastante bien",
+      "5 · Con claridad"
+    ]
+  },
+  {
+    "key": "decisiones_3",
+    "label": "Tus decisiones 3 · En los últimos 6 meses he tomado al menos una decisión importante que me generó incomodidad pero que era la mía.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · No",
+      "2 · Creo que no",
+      "3 · No estoy segura",
+      "4 · Creo que sí",
+      "5 · Sí, claramente"
+    ]
+  },
+  {
+    "key": "voz_1",
+    "label": "Tu voz 1 · En los contextos importantes de mi vida (trabajo, familia, pareja), expreso lo que pienso aunque no sea lo que los demás esperan oír.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · Casi nunca",
+      "2 · Pocas veces",
+      "3 · A veces",
+      "4 · Con frecuencia",
+      "5 · Casi siempre"
+    ]
+  },
+  {
+    "key": "voz_2",
+    "label": "Tu voz 2 · Hay versiones de mí que solo aparecen en ciertos contextos y que en otros tengo que guardar.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · Casi siempre las guardo",
+      "2 · Frecuentemente",
+      "3 · A veces",
+      "4 · Pocas veces",
+      "5 · Las expreso siempre"
+    ]
+  },
+  {
+    "key": "voz_3",
+    "label": "Tu voz 3 · Cuando alguien importante para mí no está de acuerdo con mis decisiones, mantengo mi posición si estoy convencida.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · Casi nunca",
+      "2 · Con dificultad",
+      "3 · Depende",
+      "4 · Generalmente sí",
+      "5 · Sí, sin problema"
+    ]
+  },
+  {
+    "key": "direccion_1",
+    "label": "Tu dirección 1 · Si tu agenda de la próxima semana fuera completamente tuya — sin compromisos heredados, sin expectativas ajenas — sabrías qué pondrías en ella.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · No tengo idea",
+      "2 · Algo intuyo, difuso",
+      "3 · Tengo algunas pistas",
+      "4 · Creo que sí",
+      "5 · Lo sé claramente"
+    ]
+  },
+  {
+    "key": "direccion_2",
+    "label": "Tu dirección 2 · Cuando imagino cómo quiero que sea mi vida dentro de un tiempo, la imagen que aparece es nítida.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · Ninguna imagen",
+      "2 · Es muy borrosa",
+      "3 · Hay algo, no lo definiría",
+      "4 · Bastante nítida",
+      "5 · Clara y concreta"
+    ]
+  },
+  {
+    "key": "direccion_3",
+    "label": "Tu dirección 3 · Si pudiera cambiar algo de cómo estoy viviendo ahora mismo, ya sabría qué es.",
+    "type": "select",
+    "required": true,
+    "options": [
+      "1 · No lo sé",
+      "2 · Tengo ideas muy vagas",
+      "3 · Algo intuyo",
+      "4 · Creo que sí",
+      "5 · Sí, lo tengo claro"
+    ]
+  },
+  {
+    "key": "subtotal_tiempo",
+    "label": "Subtotal · Tu tiempo (sobre 15)",
+    "type": "text",
+    "required": false
+  },
+  {
+    "key": "subtotal_decisiones",
+    "label": "Subtotal · Tus decisiones (sobre 15)",
+    "type": "text",
+    "required": false
+  },
+  {
+    "key": "subtotal_voz",
+    "label": "Subtotal · Tu voz (sobre 15)",
+    "type": "text",
+    "required": false
+  },
+  {
+    "key": "subtotal_direccion",
+    "label": "Subtotal · Tu dirección (sobre 15)",
+    "type": "text",
+    "required": false
+  },
+  {
+    "key": "total",
+    "label": "Total (sobre 60)",
+    "type": "text",
+    "required": false
+  },
+  {
+    "key": "resultado",
+    "label": "Resultado (calculado)",
+    "type": "text",
+    "required": false
+  },
+  {
+    "key": "dimension_baja",
+    "label": "Dimensión con menos puntos (calculada)",
+    "type": "text",
+    "required": false
+  }
+]$json$::jsonb,
+    true, v_pipeline, 'lead_persona', null
+  )
+  on conflict (client_id, slug) do update
+     set title = excluded.title, description = excluded.description, fields = excluded.fields,
+         active = true, pipeline_id = excluded.pipeline_id, stage_key = excluded.stage_key,
+         booked_stage_key = excluded.booked_stage_key, updated_at = now();
+
+  raise notice '[HELM] Autodiagnóstico de Elena Fontecha listo (valor + valor-empresa + decide).';
 end $$;
