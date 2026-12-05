@@ -4,14 +4,17 @@ import {
   VIDEO_SRC, VIDEO_POSTER, VIDEO_MINUTOS, VIDEO_EMBED, PREGUNTA_GANCHO, CTA, CTA_BAJO,
   TE_LLEVAS, PARA_TI, NO_ES_PARA_TI, CIFRAS, TRAYECTORIA,
 } from './elena/contenido'
-import Autodiagnostico from './elena/Autodiagnostico.jsx'
+import Decide from './elena/Decide.jsx'
 import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
 
 // Embudo de Elena Fontecha (repo SASbot01/elenafontecha): un solo camino.
 //
 //   ① Landing: el vídeo (una única VSL) y UN botón, repetido.
-//   ② Autodiagnóstico: a pantalla completa, una pregunta por pantalla.
-//   ③ La lectura: su resultado y un único siguiente paso.
+//   ② Autodiagnóstico: a pantalla completa, una afirmación por pantalla. Es su
+//      lead magnet, «¿Quién decide realmente cómo vives?» (12 afirmaciones en
+//      cuatro dimensiones, del 1 al 5).
+//   ③ El resultado: el total, lo que dice de quien responde, sus cuatro
+//      subtotales y un único siguiente paso (su equipo contacta).
 //
 // Reglas del embudo (no romperlas al añadir cosas):
 // · Lo primero que se ve tiene que bastar para convertir: titular, vídeo y
@@ -22,9 +25,11 @@ import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
 //   persona del camino. La política de privacidad se enlaza donde la ley la
 //   pide, en la casilla de consentimiento del formulario.
 //
-// El autodiagnóstico (./elena/Autodiagnostico.jsx) envía el lead al CRM de
-// Elena en HELM (pipeline «Funnel 1»). Textos en ./elena/contenido.js;
-// preguntas y ramas en ./elena/diagnostico.js.
+// El autodiagnóstico (./elena/Decide.jsx) envía el lead al CRM de Elena en
+// HELM (formulario «decide», pipeline «Funnel 1»). Textos de la landing en
+// ./elena/contenido.js; preguntas, tramos y textos del resultado, los de su
+// PDF, en ./elena/decide.js. El autodiagnóstico con ramas (persona / empresa)
+// sigue en la web larga y en la formación gratis.
 
 const IMG = '/elena'
 const ANIO = new Date().getFullYear()
@@ -239,7 +244,7 @@ export default function ElenaValor() {
           <div className="ef-wrap">
             <div className="ef-centro" data-ap>
               <p className="ef-eyebrow">Qué te llevas</p>
-              <h2 className="ef-h2">Tu lectura, <em>en unos cinco minutos.</em></h2>
+              <h2 className="ef-h2">Tu resultado, <em>en unos cinco minutos.</em></h2>
             </div>
             <ol className="ef-pasos" data-ap>
               {TE_LLEVAS.map(([t, d], i) => (
@@ -325,11 +330,11 @@ export default function ElenaValor() {
         </div>
       </div>
 
-      {/* ── ② Autodiagnóstico y ③ la lectura ─────────────────────────── */}
+      {/* ── ② Autodiagnóstico y ③ el resultado ───────────────────────── */}
       {/* Montado siempre: si vuelve al vídeo, no pierde lo respondido. */}
       <main className="ef-quiz" hidden={!quiz}>
         <div className="ef-wrap ef-quiz__in">
-          <Autodiagnostico onSalir={volver} />
+          <Decide onSalir={volver} />
         </div>
       </main>
 
