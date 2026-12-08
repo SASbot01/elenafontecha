@@ -5,7 +5,7 @@ import {
   PARA_TI, NO_ES_PARA_TI, CENTRO, METODO, DIMENSIONES, CIFRAS, CREDENCIALES, TRAYECTORIA, PASOS, FAQ,
 } from './contenido.js'
 import Autodiagnostico from './Autodiagnostico.jsx'
-import Rueda from '../elena/Rueda.jsx'
+import RuedaCentro from '../elena/RuedaCentro.jsx'
 import { dos, ir, IcoPlay, IcoCheck, IcoFlecha } from '../elena/comun.jsx'
 
 // Web larga de Elena Fontecha, en la raíz de elenafontecha.com: la que explica
@@ -324,8 +324,8 @@ export default function ElenaLarga() {
           </div>
           <div className="ef-metodo__grid">
             <div className="ef-metodo__rueda" data-ap>
-              <Rueda activa={activa} setActiva={setActiva} />
-              <p className="ef-metodo__hint">Pulsa una letra</p>
+              <RuedaCentro activa={activa} setActiva={setActiva} />
+              <p className="ef-metodo__hint">Pulsa una estación</p>
             </div>
             <ol className="ef-est" data-ap>
               {CENTRO.map((est, i) => {
@@ -435,7 +435,6 @@ export default function ElenaLarga() {
           <div className="ef-form-grid">
             <aside className="ef-form-aside" data-ap>
               <img src={`${IMG}/arco-4x5.webp`} alt="Elena Fontecha" loading="lazy" width="720" height="900" />
-              <p className="ef-form-aside__tag"><span className="ef-tag">Esto es una foto, no una sentencia.</span></p>
             </aside>
 
             <div id="diagnostico-tarjeta">

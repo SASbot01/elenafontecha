@@ -538,3 +538,26 @@ a.ef-wordmark{ text-decoration:none; }
 .ef-recorre li p:last-child{ margin:6px 0 0; font-size:15.5px; line-height:1.7; color:var(--tinta-2); }
 @media (max-width:920px){ .ef-pasos--4{ grid-template-columns:repeat(2,1fr); } }
 @media (max-width:640px){ .ef-pasos--4{ grid-template-columns:1fr; } }
+
+/* ── El dibujo del Método CENTRO (RuedaCentro.jsx) ── */
+.ef-rc{ margin:0; }
+.ef-rc__svg{ width:100%; height:auto; display:block; font-family:inherit; overflow:visible; }
+.ef-rc__real{ font-size:13px; font-weight:700; letter-spacing:.2em; fill:#1E1618; }
+.ef-rc__nota{ font-size:10.5px; font-style:italic; fill:#4a3b3f; }
+.ef-rc__fund{ font-size:10.5px; font-style:italic; fill:#7B2341; }
+.ef-rc__dim{ font-size:9px; font-weight:700; letter-spacing:.08em; fill:#7B2341; }
+.ef-rc__persona{ font-size:15px; font-weight:700; letter-spacing:.06em; fill:#fff; }
+.ef-rc__cuatro{ font-size:9.5px; font-style:italic; fill:#F3C9D2; }
+.ef-rc__nodo{ cursor:pointer; outline:none; }
+.ef-rc__halo{ fill:transparent; stroke:transparent; stroke-width:2; transition:stroke .2s; }
+.ef-rc__nodo:hover .ef-rc__halo, .ef-rc__nodo:focus-visible .ef-rc__halo{ stroke:rgba(123,35,65,.35); }
+.ef-rc__nodo.is-on .ef-rc__halo{ stroke:#7B2341; }
+.ef-rc__num{ font-size:13px; font-weight:700; fill:#1E1618; }
+.ef-rc__nombre{ font-size:14px; font-weight:700; fill:#1E1618; }
+.ef-rc__inicial{ fill:#7B2341; }
+.ef-rc__resto{ font-size:13.5px; fill:#1E1618; }
+.ef-rc__leyenda{ margin:18px auto 0; max-width:520px; font-size:12px; line-height:1.55; color:#4a3b3f; }
+.ef-rc__leyenda p{ margin:0 0 6px; }
+.ef-rc__verde{ color:#2E6B4F; }
+.ef-rc__mini{ display:inline-block; width:12px; height:12px; border-radius:50%; vertical-align:-2px; background:linear-gradient(90deg,#2E6B4F 50%,#1E1618 50%); }
+.ef-rc__flecha{ color:#7B2341; font-weight:700; }
