@@ -6,6 +6,7 @@ import {
 } from './contenido.js'
 import Autodiagnostico from './Autodiagnostico.jsx'
 import RuedaCentro from '../elena/RuedaCentro.jsx'
+import Newsletter from './Newsletter.jsx'
 import { dos, ir, IcoPlay, IcoCheck, IcoFlecha } from '../elena/comun.jsx'
 
 // Web larga de Elena Fontecha, en la raíz de elenafontecha.com: la que explica
@@ -473,6 +474,8 @@ export default function ElenaLarga() {
           </button>
         </div>
       </section>
+
+      <Newsletter />
 
       <footer className="ef-footer">
         <div className="ef-wrap ef-footer__in">

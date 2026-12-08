@@ -561,3 +561,17 @@ a.ef-wordmark{ text-decoration:none; }
 .ef-rc__verde{ color:#2E6B4F; }
 .ef-rc__mini{ display:inline-block; width:12px; height:12px; border-radius:50%; vertical-align:-2px; background:linear-gradient(90deg,#2E6B4F 50%,#1E1618 50%); }
 .ef-rc__flecha{ color:#7B2341; font-weight:700; }
+
+/* ── Newsletter (Newsletter.jsx) ── */
+.ef-news__in{ display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center; }
+.ef-news__form{ display:flex; flex-direction:column; gap:14px; background:#fff; border:1px solid rgba(79,24,40,.12); border-radius:18px; padding:28px; }
+.ef-news__campo{ display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:600; color:var(--tinta); }
+.ef-news__campo input{ font:inherit; font-weight:400; font-size:15px; padding:13px 14px; border:1px solid rgba(30,22,24,.18); border-radius:10px; background:#fff; color:var(--tinta); }
+.ef-news__campo input:focus{ outline:2px solid var(--burdeos); outline-offset:1px; border-color:transparent; }
+.ef-news__check{ display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45; color:#4a3b3f; }
+.ef-news__check input{ margin-top:2px; accent-color:var(--burdeos); }
+.ef-news__check a{ color:var(--burdeos); }
+.ef-news__aviso{ margin:0; font-size:13px; color:#B3261E; }
+.ef-news__form .ef-btn{ justify-content:center; }
+.ef-news__ok{ display:flex; gap:14px; align-items:center; background:#fff; border-radius:18px; padding:28px; border:1px solid rgba(79,24,40,.12); font-size:15px; line-height:1.5; }
+@media (max-width: 860px){ .ef-news__in{ grid-template-columns:1fr; gap:32px; } }
