@@ -50,6 +50,9 @@ export const CONTACTO_HORAS = 24
 //   'conversacion' → reservar en su Calendly (se abre dentro de la página)
 //   'comunidad'    → entrar en Skool
 export const SIGUIENTE_PASO = { persona: 'contacto', empresa: 'contacto' }
+// La academia propia de Elena (Hinteligencia): adonde lleva el autodiagnóstico de
+// /metodocentro/ al terminar. En local, la del Mac; al publicarla, VITE_ACADEMIA_URL.
+export const ACADEMIA = import.meta.env.VITE_ACADEMIA_URL || 'http://127.0.0.1:8741'
 // Endpoint de formularios de HELM: guarda el lead en el CRM de Elena.
 export const API_FORMULARIOS = 'https://helm.s4sf.net/api/formularios'
 // ───────────────────────────────────────────────────────────────────────────

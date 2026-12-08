@@ -190,10 +190,11 @@ export default function ElenaValor() {
 
   return (
     <div className="ef-root" ref={raiz}>
-      {/* Cabecera: solo el nombre. Sin menú ni botones. */}
+      {/* Cabecera: el nombre y, discreto a la derecha, el acceso de alumnos (/login). */}
       <header className="ef-top">
-        <div className="ef-wrap">
+        <div className="ef-wrap ef-top__in">
           <span className="ef-wordmark">Elena Fontecha</span>
+          <a className="ef-top__login" href="/login">Acceder</a>
         </div>
       </header>
 
