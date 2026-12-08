@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { API_FORMULARIOS, PRIVACIDAD, CONTACTO_HORAS } from './contenido.js'
+import { API_FORMULARIOS, PRIVACIDAD, CONTACTO_HORAS, ACADEMIA } from './contenido.js'
 import {
   DECIDE, DIMENSIONES, PREGUNTAS, MAX_DIMENSION, MAX_TOTAL, Y_AHORA, SOBRE, resultadoDecide, respuestasDecide,
 } from './decide.js'
@@ -140,6 +140,11 @@ export default function Decide({ onSalir, origen: origenLanding }) {
   }
 
   const primerNombre = nombre.trim().split(/\s+/)[0] || ''
+  // La formación de Elena (su academia): se entra con los datos en el fragmento, que no viaja al servidor; su puerta sale rellena.
+  const urlAcademia = `${ACADEMIA}/#${new URLSearchParams({ n: nombre.trim(), e: email.trim(), t: telefono.trim() })}`
+  const botonAcademia = (
+    <a className="ef-btn ef-btn--full ef-res__cta" href={urlAcademia}>Entrar en la formación de Elena <IcoFlecha /></a>
+  )
 
   // ── Tras el formulario: su resultado ───────────────────────────────────────
   if (estado === 'ok' && resultado) {
@@ -158,6 +163,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
         </div>
         <h3 className="ef-h3" ref={titulo} tabIndex={-1}>{tramo.titulo}</h3>
         <p className="ef-p">{tramo.texto}</p>
+        {botonAcademia}
 
         {/* 2 · Las cuatro dimensiones */}
         <div className="ef-dec__dims">
@@ -198,6 +204,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
             Elena ya tiene tus respuestas. <strong>En menos de {CONTACTO_HORAS} horas</strong>, el equipo de
             Elena Fontecha se pondrá en contacto contigo.
           </p>
+          {botonAcademia}
         </div>
 
         <p className="ef-dec__sobre"><strong>Sobre este autodiagnóstico.</strong> {SOBRE}</p>
