@@ -1,0 +1,66 @@
+/* Bloques «¿Qué me hace diferente?», «¿Por qué yo?» y «¿Qué ofrezco?»
+ * (./Propuesta.jsx). Usan las variables de .ef-root, que definen igual
+ * larga.css y elena.css. Sin iconos: numeración tipográfica y líneas burdeos.
+ * Más compactos que el resto de secciones para no alargar la página.
+ */
+.ef-prop.ef-section{ padding:88px 0; }
+.ef-prop__h{ font-size:clamp(27px,3vw,40px); }
+
+/* ── Diferente + Por qué yo ──────────────────────────────────────────────── */
+.ef-prop__grid{ display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:stretch; }
+.ef-prop__lista{ list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:0 32px; }
+.ef-prop__lista li{
+  display:flex; gap:14px; padding:16px 0; border-top:1px solid var(--linea);
+  font-size:14.5px; line-height:1.6; color:var(--tinta-2);
+}
+.ef-prop__lista li:nth-child(-n+2){ border-top:2px solid var(--burdeos); }
+.ef-prop__n{ flex:none; min-width:22px; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--burdeos); padding-top:2px; }
+
+.ef-prop__b{
+  background:var(--burdeos); color:#fff; padding:44px 42px; border-radius:2px;
+  display:flex; flex-direction:column;
+}
+.ef-prop__porque{ list-style:none; margin:24px 0 0; padding:0; }
+.ef-prop__porque li{
+  padding:11px 0; border-top:1px solid rgba(255,255,255,.14);
+  font-size:14.5px; line-height:1.55; color:rgba(255,255,255,.84);
+}
+.ef-prop__porque li:last-child{ border-bottom:1px solid rgba(255,255,255,.14); }
+.ef-prop__porque-k{ font-weight:600; color:var(--rosa-claro); }
+.ef-prop__cta{ align-self:flex-start; margin-top:auto; }
+.ef-prop__porque + .ef-prop__cta{ margin-top:28px; }
+
+/* ── Qué ofrezco ─────────────────────────────────────────────────────────── */
+.ef-prop__cab{ display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:end; }
+.ef-prop__intro{ margin:0; font-size:16px; }
+.ef-prop__serv{ list-style:none; margin:44px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.ef-prop__serv li{ border-top:2px solid var(--burdeos); padding-top:18px; }
+.ef-prop__num{
+  display:block; font-size:54px; font-weight:200; line-height:1; letter-spacing:-0.04em;
+  color:var(--burdeos);
+}
+.ef-prop__serv-t{ margin:14px 0 6px; font-size:17px; font-weight:600; line-height:1.3; color:var(--tinta); }
+.ef-prop__serv-d{ margin:0; font-size:14.5px; line-height:1.6; color:var(--tinta-2); }
+
+@media (max-width:920px){
+  .ef-prop.ef-section{ padding:72px 0; }
+  .ef-prop__grid{ grid-template-columns:1fr; gap:36px; }
+  .ef-prop__cab{ grid-template-columns:1fr; gap:18px; }
+  .ef-prop__serv{ grid-template-columns:repeat(2,1fr); gap:28px 24px; }
+}
+@media (max-width:640px){
+  .ef-prop.ef-section{ padding:56px 0; }
+  .ef-prop__lista{ grid-template-columns:1fr; margin-top:22px; }
+  .ef-prop__lista li{ padding:10px 0; font-size:14px; line-height:1.5; }
+  .ef-prop__lista li:nth-child(2){ border-top-width:1px; border-top-color:var(--linea); }
+  .ef-prop__b{ margin:0 -20px; padding:34px 20px 30px; }
+  .ef-prop__intro{ font-size:15px; line-height:1.7; }
+  .ef-prop__porque li{ padding:9px 0; font-size:14px; line-height:1.5; }
+  .ef-prop__cta{ align-self:stretch; }
+  .ef-prop--dif.ef-section{ padding-bottom:0; }
+  .ef-prop__serv{ grid-template-columns:1fr; gap:0; margin-top:28px; }
+  .ef-prop__serv li{ display:flex; gap:18px; align-items:baseline; padding:16px 0; border-top:1px solid var(--linea-2); }
+  .ef-prop__serv li:first-child{ border-top:2px solid var(--burdeos); }
+  .ef-prop__num{ font-size:34px; min-width:44px; }
+  .ef-prop__serv-t{ margin:0 0 4px; font-size:16px; }
+}

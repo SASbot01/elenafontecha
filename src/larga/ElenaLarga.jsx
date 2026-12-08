@@ -6,6 +6,7 @@ import {
 } from './contenido.js'
 import Autodiagnostico from './Autodiagnostico.jsx'
 import Rueda from '../elena/Rueda.jsx'
+import { Diferente, Ofrezco } from '../elena/Propuesta.jsx'
 import { dos, ir, IcoPlay, IcoCheck, IcoFlecha } from '../elena/comun.jsx'
 
 // Web larga de Elena Fontecha, en la raíz de elenafontecha.com: la que explica
@@ -360,6 +361,9 @@ export default function ElenaLarga() {
         </div>
       </section>
 
+      {/* ── Qué ofrezco (de su web antigua) ───────────────────────────── */}
+      <Ofrezco />
+
       {/* ── Quién es Elena ───────────────────────────────────────────── */}
       <section className="ef-section ef-section--crema" id="elena">
         <div className="ef-wrap ef-autor">
@@ -414,6 +418,9 @@ export default function ElenaLarga() {
           </div>
         </div>
       </section>
+
+      {/* ── Qué me hace diferente + Por qué yo (de su web antigua) ───── */}
+      <Diferente onCta={() => ir('diagnostico')} />
 
       {/* ── Cómo empieza + autodiagnóstico ───────────────────────────── */}
       <section className="ef-section" id="diagnostico">

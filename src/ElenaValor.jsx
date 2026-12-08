@@ -5,6 +5,7 @@ import {
   TE_LLEVAS, PARA_TI, NO_ES_PARA_TI, CIFRAS, TRAYECTORIA,
 } from './elena/contenido'
 import Decide from './elena/Decide.jsx'
+import { Diferente, Ofrezco } from './elena/Propuesta.jsx'
 import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
 
 // Embudo de Elena Fontecha (repo SASbot01/elenafontecha): un solo camino.
@@ -289,6 +290,12 @@ export default function ElenaValor() {
             </div>
           </div>
         </section>
+
+        {/* Qué me hace diferente + Por qué yo, y Qué ofrezco (de su web
+            antigua). Su botón hace lo mismo que el único CTA: abre el
+            autodiagnóstico. */}
+        <Diferente onCta={empezar} />
+        <Ofrezco />
 
         {/* Bloque 3 · Para quién es */}
         <section className="ef-section">
