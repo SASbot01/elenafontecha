@@ -162,6 +162,9 @@
  * fuera. */
 .ef-top{ padding:18px 0 0; text-align:center; }
 .ef-top .ef-wordmark{ cursor:default; font-size:12.5px; }
+.ef-top__in{ position:relative; }
+.ef-top__login{ position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:600; color:var(--burdeos); text-decoration:none; border:1px solid rgba(79,24,40,.3); border-radius:999px; padding:6px 14px; }
+.ef-top__login:hover{ background:var(--burdeos); color:#fff; }
 .ef-vsl{ padding:16px 0 52px; }
 .ef-vsl__in{ display:flex; flex-direction:column; align-items:center; text-align:center; }
 .ef-vsl__pre{ margin:0 0 12px; font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--burdeos); }
