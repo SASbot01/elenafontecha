@@ -7,7 +7,7 @@ import { dos, utmDeLaUrl, IcoCheck, IcoFlecha, IcoAtras } from './comun.jsx'
 
 // El formulario del embudo: el lead magnet de Elena, «¿Quién decide realmente
 // cómo vives?», hecho asistente. Una afirmación por pantalla, del 1 al 5 (al
-// elegir se pasa sola a la siguiente); después, el contacto; y al enviar, en
+// se elige y se pasa con «Continuar»); después, el contacto; y al enviar, en
 // la misma pantalla, su resultado: el total, lo que dice de ella el tramo en
 // el que cae, los cuatro subtotales y el aviso de que el equipo de Elena
 // contacta en CONTACTO_HORAS horas. Sin más botones: ese es el siguiente paso.
@@ -38,7 +38,6 @@ export default function Decide({ onSalir, origen: origenLanding }) {
   const tarjeta = useRef(null)
   const titulo = useRef(null)
   const tocado = useRef(false)
-  const avanzando = useRef(false)
 
   const enContacto = i >= N
   const actual = enContacto ? null : PREGUNTAS[i]
@@ -56,12 +55,11 @@ export default function Decide({ onSalir, origen: origenLanding }) {
   const siguiente = () => { tocado.current = true; setI((x) => Math.min(N, x + 1)) }
   const atras = () => { tocado.current = true; setI((x) => Math.max(0, x - 1)) }
 
+  // Elegir solo marca la respuesta: se pasa a la siguiente con «Continuar».
   function elegir(q, v) {
-    if (avanzando.current) return
-    avanzando.current = true
     setR((prev) => ({ ...prev, [q.key]: v }))
-    setTimeout(() => { avanzando.current = false; siguiente() }, 230)
   }
+
 
   const emailOk = RE_EMAIL.test(email.trim())
   // El teléfono es obligatorio: el equipo de Elena llama a quien envía el
@@ -309,7 +307,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
                 <button type="button" className="ef-wiz__atras" onClick={i > 0 ? atras : onSalir}><IcoAtras /> Atrás</button>
               ) : <span />}
               {r[actual.key] >= 1 ? (
-                <button type="button" className="ef-btn ef-btn--ghost" onClick={siguiente}>
+                <button type="button" className="ef-btn" onClick={siguiente}>
                   Continuar <IcoFlecha />
                 </button>
               ) : null}
