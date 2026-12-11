@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { API_FORMULARIOS, PRIVACIDAD, CONTACTO_HORAS, ACADEMIA } from './contenido.js'
+import { API_FORMULARIOS, PRIVACIDAD, CONTACTO_HORAS, ACADEMIA, GRUPO_WHATSAPP } from './contenido.js'
 import {
   DECIDE, DIMENSIONES, PREGUNTAS, MAX_DIMENSION, MAX_TOTAL, Y_AHORA, SOBRE, resultadoDecide, respuestasDecide,
 } from './decide.js'
@@ -142,8 +142,14 @@ export default function Decide({ onSalir, origen: origenLanding }) {
   const primerNombre = nombre.trim().split(/\s+/)[0] || ''
   // La formación de Elena (su academia): se entra con los datos en el fragmento, que no viaja al servidor; su puerta sale rellena.
   const urlAcademia = `${ACADEMIA}/#${new URLSearchParams({ n: nombre.trim(), e: email.trim(), t: telefono.trim() })}`
+  // Tras el autodiagnóstico, el lead va al grupo de WhatsApp de Elena; la formación queda como segundo paso.
   const botonAcademia = (
-    <a className="ef-btn ef-btn--full ef-res__cta" href={urlAcademia}>Entrar en la formación de Elena <IcoFlecha /></a>
+    <div className="ef-res__pasos">
+      <a className="ef-btn ef-btn--full ef-btn--xl ef-res__cta" href={GRUPO_WHATSAPP} target="_blank" rel="noopener noreferrer">
+        Entrar en el grupo de WhatsApp de Elena <IcoFlecha />
+      </a>
+      <a className="ef-btn ef-btn--full ef-btn--ghost" href={urlAcademia}>Entrar en la formación gratuita <IcoFlecha /></a>
+    </div>
   )
 
   // ── Tras el formulario: su resultado ───────────────────────────────────────
