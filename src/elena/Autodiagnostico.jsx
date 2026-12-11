@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  API_FORMULARIOS, CALENDLY, CALENDLY_MINUTOS, PRIVACIDAD, SKOOL, SIGUIENTE_PASO, LEAD_MAGNET, CONTACTO_HORAS,
+  API_FORMULARIOS, CALENDLY, CALENDLY_MINUTOS, PRIVACIDAD, SKOOL, SIGUIENTE_PASO, LEAD_MAGNET, CONTACTO_HORAS, GRUPO_WHATSAPP,
 } from './contenido.js'
 import {
   PUERTA, RAMAS, ramaDe, preguntasVisibles, totalEstimado, texto, valorDe, diagnosticoPersona, diagnosticoEmpresa,
@@ -335,6 +335,15 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
               Reservar mi conversación <IcoFlecha />
             </button>
             <p className="ef-cta__bajo">{CALENDLY_MINUTOS} minutos · Gratuita · Eliges día y hora aquí mismo</p>
+          </div>
+        ) : paso === 'whatsapp' ? (
+          <div className="ef-res__paso">
+            <p className="ef-res__paso-t">Entra en el grupo de WhatsApp de Elena</p>
+            <p className="ef-res__paso-d">Donde Elena comparte cada semana ideas, directos y lo que va abriendo, para seguir desde tu punto de partida.</p>
+            <a className="ef-btn ef-btn--full ef-btn--xl" href={GRUPO_WHATSAPP} target="_blank" rel="noopener noreferrer">
+              Entrar en el grupo <IcoFlecha />
+            </a>
+            <p className="ef-cta__bajo">Gratis · Se abre en WhatsApp</p>
           </div>
         ) : paso === 'comunidad' ? (
           <div className="ef-res__paso">
