@@ -55,7 +55,7 @@ export const SIGUIENTE_PASO = { persona: 'contacto', empresa: 'contacto' }
 export const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/F00HQDyqvTcBvrxjgkJsy3'
 // La academia propia de Elena (Hinteligencia): adonde lleva el autodiagnóstico de
 // /metodocentro/ al terminar. En local, la del Mac; al publicarla, VITE_ACADEMIA_URL.
-export const ACADEMIA = import.meta.env.VITE_ACADEMIA_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8741' : 'https://formacion.elenafontecha.app')
+export const ACADEMIA = import.meta.env?.VITE_ACADEMIA_URL || (import.meta.env?.DEV ? 'http://127.0.0.1:8741' : 'https://formacion.elenafontecha.app')
 // Endpoint de formularios de HELM: guarda el lead en el CRM de Elena.
 export const API_FORMULARIOS = 'https://helm.s4sf.net/api/formularios'
 // ───────────────────────────────────────────────────────────────────────────

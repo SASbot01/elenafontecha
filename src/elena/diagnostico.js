@@ -75,7 +75,7 @@ const VIDA_ETAPA = 'Una etapa que se acaba y otra que no sé empezar'
 const ENERGIA = {
   bien: 'Bien; quiero afinar',
   altibajos: 'Con altibajos',
-  limite: 'Al límite, sosteniendo',
+  limite: 'Al límite, aguantando',
   paro: 'He tenido que parar en algún momento',
 }
 
@@ -129,7 +129,7 @@ export const PREGUNTAS_PERSONA = [
       'Decir que no y negociar plazos',
       'Que todo pase por mí',
       'Moverme con pares, superiores o el consejo',
-      'Sostener resultados sin que lo pague mi salud o el equipo',
+      'Mantener resultados sin que lo pague mi salud o el equipo',
     ],
     si: (r) => r.revisar && r.revisar !== REVISAR.vida,
     depende: ['revisar'],
@@ -419,7 +419,7 @@ const LECTURAS = {
   },
   nuevo: {
     titulo: 'Una responsabilidad nueva pide otra forma de dirigir',
-    texto: 'Lo que te trajo hasta aquí no siempre es lo que te sostiene en el puesto nuevo. El primer paso es ver qué conservar y qué cambiar antes de que se convierta en costumbre.',
+    texto: 'Lo que te trajo hasta aquí no siempre es lo que te mantiene en el puesto nuevo. El primer paso es ver qué conservar y qué cambiar antes de que se convierta en costumbre.',
   },
   fundador: {
     titulo: 'Cuando el proyecto es tuyo, todo va junto',
@@ -488,7 +488,7 @@ const RECOMENDACIONES = {
   },
   mandos: {
     titulo: 'Desarrollo de mandos',
-    texto: 'Delegar, dar feedback y sostener la presión: lo que más cuesta a quien estrena responsabilidad o dirige equipos en primera línea.',
+    texto: 'Delegar, dar feedback y aguantar la presión: lo que más cuesta a quien estrena responsabilidad o dirige equipos en primera línea.',
   },
   inicial: {
     titulo: 'Un diagnóstico inicial con dirección',

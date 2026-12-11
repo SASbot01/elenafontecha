@@ -288,7 +288,7 @@ export default function ElenaLarga() {
             <div className="ef-caso__planos">
               <div className="ef-caso__plano">
                 <p className="ef-caso__k"><span>01</span>El trabajo personal</p>
-                <p>Examina qué sostiene esa respuesta y qué quieres cambiar.</p>
+                <p>Examina qué hay detrás de esa respuesta y qué quieres cambiar.</p>
               </div>
               <div className="ef-caso__plano">
                 <p className="ef-caso__k"><span>02</span>El trabajo de liderazgo</p>
