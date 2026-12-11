@@ -133,6 +133,9 @@ export default function Decide({ onSalir, origen: origenLanding }) {
       tocado.current = true
       setResultado(res)
       setEstado('ok')
+      // Directa a la formación de Elena: entra sola (ya aceptó la privacidad aquí)
+      // y ve arriba su resultado. Datos y resultado van en el fragmento, que no viaja al servidor.
+      window.location.assign(urlAcademiaCon(res))
     } catch {
       setEstado('error')
       setError('No hemos podido enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.')
@@ -140,11 +143,15 @@ export default function Decide({ onSalir, origen: origenLanding }) {
   }
 
   const primerNombre = nombre.trim().split(/\s+/)[0] || ''
-  // La formación de Elena (su academia): se entra con los datos en el fragmento, que no viaja al servidor; su puerta sale rellena.
-  const urlAcademia = `${ACADEMIA}/#${new URLSearchParams({ n: nombre.trim(), e: email.trim(), t: telefono.trim() })}`
-  const botonAcademia = (
-    <a className="ef-btn ef-btn--full ef-btn--xl ef-res__cta" href={urlAcademia}>Entrar en la formación gratuita de Elena <IcoFlecha /></a>
-  )
+  // La formación de Elena (su academia): se entra con los datos y el resultado en el fragmento.
+  function urlAcademiaCon(res) {
+    const r = {
+      t: res.total, m: MAX_TOTAL, ti: res.tramo.titulo, tx: res.tramo.texto, y: Y_AHORA,
+      d: res.subtotales.map((s) => ({ n: s.nombre, q: s.pregunta, p: s.puntos, m: MAX_DIMENSION, b: res.bajas.some((b) => b.key === s.key) })),
+    }
+    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(r)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+    return `${ACADEMIA}/#${new URLSearchParams({ n: nombre.trim(), e: email.trim(), t: telefono.trim(), ok: '1', r: b64 })}`
+  }
 
   // ── Tras el formulario: su resultado ───────────────────────────────────────
   if (estado === 'ok' && resultado) {
@@ -163,7 +170,6 @@ export default function Decide({ onSalir, origen: origenLanding }) {
         </div>
         <h3 className="ef-h3" ref={titulo} tabIndex={-1}>{tramo.titulo}</h3>
         <p className="ef-p">{tramo.texto}</p>
-        {botonAcademia}
 
         {/* 2 · Las cuatro dimensiones */}
         <div className="ef-dec__dims">
@@ -204,8 +210,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
             Elena ya tiene tus respuestas. <strong>En menos de {CONTACTO_HORAS} horas</strong>, el equipo de
             Elena Fontecha se pondrá en contacto contigo.
           </p>
-          {botonAcademia}
-        </div>
+          </div>
 
         <p className="ef-dec__sobre"><strong>Sobre este autodiagnóstico.</strong> {SOBRE}</p>
       </div>
