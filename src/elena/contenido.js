@@ -50,7 +50,7 @@ export const CONTACTO_HORAS = 24
 //   'conversacion' → reservar en su Calendly (se abre dentro de la página)
 //   'comunidad'    → entrar en Skool
 //   'whatsapp'     → entrar en el grupo de WhatsApp de Elena (GRUPO_WHATSAPP)
-export const SIGUIENTE_PASO = { persona: 'whatsapp', empresa: 'whatsapp' }
+export const SIGUIENTE_PASO = { persona: 'contacto', empresa: 'contacto' }
 // El grupo de WhatsApp de Elena: adonde va cada lead tras su autodiagnóstico (11-dic-2026).
 export const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/F00HQDyqvTcBvrxjgkJsy3'
 // La academia propia de Elena (Hinteligencia): adonde lleva el autodiagnóstico de
