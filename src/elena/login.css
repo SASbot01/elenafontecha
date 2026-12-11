@@ -1,5 +1,5 @@
 @font-face{ font-family:'Montserrat'; src:url('/fonts/montserrat-latin.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
-:root{ --burdeos:#4F1828; --burdeos-osc:#2A0B14; --crema:#FBF8F6; --tinta:#1E1618; --apagado:#8E7B80; }
+:root{ --burdeos:#4F1828; --burdeos-osc:#2A0B14; --crema:#FBF8F6; --tinta:#1F1F1F; --apagado:#8E7B80; }
 *{ box-sizing:border-box; }
 html,body{ margin:0; min-height:100%; background:var(--crema); color:var(--tinta); font-family:'Montserrat',system-ui,sans-serif; }
 .ef-login{ min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:32px 20px; }

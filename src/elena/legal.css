@@ -5,7 +5,7 @@
 @import url('../fonts/montserrat.css');
 
 :root{
-  --burdeos:#4F1828; --tinta:#1E1618; --tinta-2:#5A4D51; --linea:#ECE2E4;
+  --burdeos:#4F1828; --tinta:#1F1F1F; --tinta-2:#5A4D51; --linea:#ECE2E4;
 }
 *{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; }
