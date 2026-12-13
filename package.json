@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "formularios": "node scripts/gen-form-valor-elena.mjs"
+    "formularios": "node scripts/gen-form-valor-elena.mjs",
+    "formularios:pdf": "node scripts/gen-forms-pdf-elena.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

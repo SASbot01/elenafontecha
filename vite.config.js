@@ -1,13 +1,52 @@
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { AUTODIAGNOSTICOS } from './src/elena/autodiagnosticos.js'
+
+// /metodocentro1 … /metodocentro12: un autodiagnóstico por cada PDF de Elena. Es
+// la misma página que /metodocentro/; aquí solo se copia con el título y la
+// vista previa (WhatsApp, Instagram) de cada uno. En local, la misma página.
+function metodocentros() {
+  const RUTA = /^\/metodocentro\d+\/?(?=$|[?#])/
+  const enLocal = (server) => {
+    server.middlewares.use((req, _res, next) => {
+      if (RUTA.test(req.url)) req.url = req.url.replace(RUTA, '/metodocentro/')
+      next()
+    })
+  }
+  let salida
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+  return {
+    name: 'metodocentros',
+    configResolved(c) { salida = resolve(c.root, c.build.outDir) },
+    configureServer: enLocal,
+    closeBundle() {
+      const base = readFileSync(resolve(salida, 'metodocentro/index.html'), 'utf8')
+      const cambia = (html, re, valor) => {
+        if (!re.test(html)) throw new Error(`metodocentros: no encuentro ${re} en metodocentro/index.html`)
+        return html.replace(re, (_, a, b) => `${a}${esc(valor)}${b}`)
+      }
+      for (const a of AUTODIAGNOSTICOS) {
+        let html = base
+        html = cambia(html, /(<title>)[^<]*(<\/title>)/, `${a.titulo} · Elena Fontecha`)
+        html = cambia(html, /(<meta name="description" content=")[^"]*(")/, a.sub)
+        html = cambia(html, /(<meta property="og:title" content=")[^"]*(")/, a.titulo)
+        html = cambia(html, /(<meta property="og:description" content=")[^"]*(")/, a.sub)
+        html = cambia(html, /(<meta property="og:url" content="[^"]*\/metodocentro)(\/")/, String(a.n))
+        mkdirSync(resolve(salida, `metodocentro${a.n}`), { recursive: true })
+        writeFileSync(resolve(salida, `metodocentro${a.n}/index.html`), html)
+      }
+    },
+  }
+}
 
 // Las páginas de la web: la web larga, que explica el método (/), el embudo
 // corto con la VSL y el autodiagnóstico (/metodocentro/), la landing de la
 // formación gratis (/formacion-gratis/), el acceso a la plataforma (/login/) y las tres legales (/legales/…), que son
 // HTML sin JavaScript.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), metodocentros()],
   build: {
     rollupOptions: {
       input: {

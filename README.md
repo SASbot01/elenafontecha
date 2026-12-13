@@ -145,3 +145,10 @@ Los tres formularios (`decide`, `valor` y `valor-empresa`) **ya están creados e
 
 - **El vídeo** sigue diciendo que el camino de los equipos y las empresas es un cuestionario y una conversación; el embudo ya no tiene esa rama (sí la web larga).
 - Medición: no hay píxel. Al ponerlo, los eventos van en la carga (vista), el envío del autodiagnóstico (lead) y la reserva en Calendly (`calendly.event_scheduled`, que ya se escucha en `Autodiagnostico.jsx`).
+
+## Autodiagnósticos de los PDF (ManyChat)
+
+Cada PDF de Elena es un autodiagnóstico con su dirección: `/metodocentro1` … `/metodocentro12`
+(la landing) y `/metodocentro1#autodiagnostico` (directo a las preguntas). Lista, orden y
+palabra clave en `src/elena/autodiagnosticos.js`. El número es la dirección publicada: no se
+reordena; uno nuevo va al final. Sus formularios de HELM salen de `npm run formularios:pdf`.

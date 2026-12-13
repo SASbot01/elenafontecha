@@ -85,6 +85,13 @@ export const TE_LLEVAS = [
   ['Elena lo lee personalmente', 'No es un algoritmo: tus respuestas las lee ella. Y en menos de 24 horas su equipo se pone en contacto contigo.'],
 ]
 
+// Lo mismo en /metodocentro1, /metodocentro2…: delante va el título de ese
+// autodiagnóstico (./autodiagnosticos.js).
+export const TE_LLEVAS_PDF = [
+  ['Tu resultado, al momento', 'Lo que dicen tus respuestas y qué hacer con ello esta semana. Es una foto del momento, no una sentencia.'],
+  TE_LLEVAS[2],
+]
+
 // Las preguntas del autodiagnóstico del embudo («¿Quién decide realmente cómo
 // vives?») viven en ./decide.js. Las del autodiagnóstico con ramas (web larga
 // y formación gratis), en ./diagnostico.js.

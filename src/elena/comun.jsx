@@ -2,6 +2,9 @@
 
 export const dos = (n) => String(n).padStart(2, '0')
 
+// «a, b y c»
+export const enLista = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`)
+
 export function ir(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }

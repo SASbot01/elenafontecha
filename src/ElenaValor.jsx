@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import './elena/elena.css'
 import {
   VIDEO_SRC, VIDEO_POSTER, VIDEO_MINUTOS, VIDEO_EMBED, PREGUNTA_GANCHO, CTA, CTA_BAJO,
-  TE_LLEVAS, PARA_TI, NO_ES_PARA_TI, CIFRAS, TRAYECTORIA,
+  TE_LLEVAS, TE_LLEVAS_PDF, PARA_TI, NO_ES_PARA_TI, CIFRAS, TRAYECTORIA,
 } from './elena/contenido'
 import Decide from './elena/Decide.jsx'
+import Cuaderno from './elena/Cuaderno.jsx'
+import { autodiagnosticoDe, duraDe } from './elena/autodiagnosticos.js'
 import { Diferente, Ofrezco } from './elena/Propuesta.jsx'
 import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
 
@@ -38,6 +40,20 @@ const ANIO = new Date().getFullYear()
 // (correos, Skool) y para que «atrás» en el navegador vuelva a la landing.
 const HASH = '#autodiagnostico'
 const enQuiz = () => window.location.hash === HASH
+
+// Qué autodiagnóstico toca, por la dirección: /metodocentro → el de siempre
+// («¿Quién decide realmente cómo vives?»); /metodocentro<n> → el del PDF n
+// (./elena/autodiagnosticos.js). También vale /metodocentro#autodiagnostico<n>,
+// que se reescribe a /metodocentro<n>#autodiagnostico. Un número que no existe
+// cae en el de siempre.
+function cualToca() {
+  const h = window.location.hash.match(/^#autodiagnostico(\d+)$/)
+  if (h) {
+    const ruta = autodiagnosticoDe(h[1]) ? `/metodocentro${Number(h[1])}` : '/metodocentro'
+    window.history.replaceState(null, '', `${ruta}${window.location.search}${HASH}`)
+  }
+  return autodiagnosticoDe(window.location.pathname.match(/^\/metodocentro(\d+)\/?$/)?.[1])
+}
 
 // Aparición suave de los bloques marcados con data-ap al entrar en pantalla.
 function useAparecer(ref) {
@@ -121,13 +137,13 @@ function Video({ refVideo }) {
 }
 
 // El único botón de la landing, con su línea de debajo.
-function Cta({ onClick, claro = false }) {
+function Cta({ onClick, bajo, claro = false }) {
   return (
     <div className="ef-cta">
       <button type="button" className={`ef-btn ef-btn--xl${claro ? ' ef-btn--claro' : ''}`} onClick={onClick}>
         {CTA} <IcoFlecha />
       </button>
-      <p className="ef-cta__bajo">{CTA_BAJO}</p>
+      <p className="ef-cta__bajo">{bajo}</p>
     </div>
   )
 }
@@ -135,6 +151,7 @@ function Cta({ onClick, claro = false }) {
 export default function ElenaValor() {
   const raiz = useRef(null)
   const video = useRef(null)
+  const [auto, setAuto] = useState(cualToca) // el autodiagnóstico del PDF, o null = el de siempre
   const [quiz, setQuiz] = useState(enQuiz) // false = landing · true = autodiagnóstico
   const [pasadoHero, setPasadoHero] = useState(false)
 
@@ -142,13 +159,13 @@ export default function ElenaValor() {
 
   useEffect(() => {
     const tituloAntes = document.title
-    document.title = 'Elena Fontecha · Desarrollo personal y liderazgo, integrados'
+    document.title = auto ? `${auto.titulo} · Elena Fontecha` : 'Elena Fontecha · Desarrollo personal y liderazgo, integrados'
     return () => { document.title = tituloAntes }
-  }, [])
+  }, [auto])
 
   // «Atrás» y «adelante» del navegador cambian entre landing y autodiagnóstico.
   useEffect(() => {
-    const alCambiar = () => setQuiz(enQuiz())
+    const alCambiar = () => { setAuto(cualToca()); setQuiz(enQuiz()) }
     window.addEventListener('popstate', alCambiar)
     window.addEventListener('hashchange', alCambiar)
     return () => {
@@ -189,6 +206,9 @@ export default function ElenaValor() {
     setQuiz(false)
   }
 
+  const bajo = auto ? `«${auto.titulo}» · ${duraDe(auto)}` : CTA_BAJO
+  const teLlevas = auto ? [[auto.titulo, auto.sub], ...TE_LLEVAS_PDF] : TE_LLEVAS
+
   return (
     <div className="ef-root" ref={raiz}>
       {/* Cabecera: el nombre y, discreto a la derecha, el acceso de alumnos (/login). */}
@@ -216,7 +236,7 @@ export default function ElenaValor() {
               Mira el vídeo y haz el autodiagnóstico.
             </p>
             <div className="ef-vsl__video"><Video refVideo={video} /></div>
-            <Cta onClick={empezar} />
+            <Cta onClick={empezar} bajo={bajo} />
             <p className="ef-vsl__cred">
               <strong>Elena Fontecha.</strong> +25 años de trayectoria directiva. Ex Directora General
               Adjunta Ejecutiva y Secretaria del Consejo de Administración de PortAventura.
@@ -246,10 +266,10 @@ export default function ElenaValor() {
           <div className="ef-wrap">
             <div className="ef-centro" data-ap>
               <p className="ef-eyebrow">Qué te llevas</p>
-              <h2 className="ef-h2">Tu resultado, <em>en unos cinco minutos.</em></h2>
+              <h2 className="ef-h2">Tu resultado, <em>{auto?.minutos === 0 || (auto && auto.minutos !== 5) ? 'al momento.' : 'en unos cinco minutos.'}</em></h2>
             </div>
             <ol className="ef-pasos" data-ap>
-              {TE_LLEVAS.map(([t, d], i) => (
+              {teLlevas.map(([t, d], i) => (
                 <li key={t}>
                   <span className="ef-pasos__n">{dos(i + 1)}</span>
                   <p className="ef-pasos__t">{t}</p>
@@ -257,7 +277,7 @@ export default function ElenaValor() {
                 </li>
               ))}
             </ol>
-            <Cta onClick={empezar} />
+            <Cta onClick={empezar} bajo={bajo} />
           </div>
         </section>
 
@@ -286,7 +306,7 @@ export default function ElenaValor() {
                   </div>
                 ))}
               </div>
-              <Cta onClick={empezar} />
+              <Cta onClick={empezar} bajo={bajo} />
             </div>
           </div>
         </section>
@@ -326,7 +346,7 @@ export default function ElenaValor() {
         <section className="ef-final">
           <div className="ef-wrap ef-centro" data-ap>
             <p className="ef-final__q">«{PREGUNTA_GANCHO}»</p>
-            <Cta onClick={empezar} claro />
+            <Cta onClick={empezar} bajo={bajo} claro />
           </div>
         </section>
 
@@ -342,7 +362,7 @@ export default function ElenaValor() {
       {/* Montado siempre: si vuelve al vídeo, no pierde lo respondido. */}
       <main className="ef-quiz" hidden={!quiz}>
         <div className="ef-wrap ef-quiz__in">
-          <Decide onSalir={volver} />
+          {auto ? <Cuaderno key={auto.n} auto={auto} onSalir={volver} /> : <Decide onSalir={volver} />}
         </div>
       </main>
 

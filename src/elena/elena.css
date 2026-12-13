@@ -572,3 +572,37 @@ a.ef-wordmark{ text-decoration:none; }
 
 /* Tras el autodiagnóstico: WhatsApp primero y la formación debajo */
 .ef-res__pasos{ display:grid; gap:10px; margin-top:14px; }
+
+/* ── Los autodiagnósticos de los PDF (Cuaderno.jsx) ──────────────────────── */
+.ef-cua__intro{ margin:0 0 28px; padding:0 0 24px; border-bottom:1px solid var(--linea); }
+.ef-cua__intro h1{ margin:0; font-size:clamp(23px,3vw,32px); font-weight:500; line-height:1.2; letter-spacing:-0.015em; color:var(--burdeos); text-wrap:balance; }
+.ef-cua__intro p{ margin:12px 0 0; font-size:15px; line-height:1.65; color:var(--tinta-2); }
+.ef-cua__campos{ display:grid; gap:20px; margin-top:24px; }
+.ef-cua__label{ margin:0 0 8px; font-weight:600; font-size:13.5px; color:var(--tinta); }
+.ef-cua__chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.ef-cua__chip{
+  cursor:pointer; min-height:42px; padding:9px 16px; font-family:inherit; font-size:14.5px; font-weight:500; color:var(--tinta);
+  background:var(--papel); border:1px solid var(--linea-2); border-radius:2px; transition:border-color .15s, background .15s, color .15s;
+}
+.ef-cua__chip:hover{ border-color:var(--burdeos); }
+.ef-cua__chip.is-sel{ background:var(--burdeos); border-color:var(--burdeos); color:#fff; }
+/* El inventario: cada tarea, una fila con sus dos elecciones al lado */
+.ef-cua__campos--filas{ grid-template-columns:1fr 1fr; gap:14px 24px; }
+.ef-cua__campos--filas .ef-field:nth-child(3n+1){ grid-column:1 / -1; }
+.ef-cua__campos--filas .ef-field:nth-child(3n+1):not(:first-child){ margin-top:10px; padding-top:22px; border-top:1px solid var(--linea); }
+.ef-cua__mas{ margin-top:22px; padding:8px 0; background:none; border:0; cursor:pointer; font-family:inherit; font-size:14.5px; font-weight:600; color:var(--burdeos); }
+.ef-cua__mas:hover{ text-decoration:underline; text-underline-offset:3px; }
+.ef-cua__sobre{ margin:0 0 12px; font-size:16px; font-weight:600; line-height:1.5; color:var(--burdeos); overflow-wrap:anywhere; }
+.ef-cua__nota{ margin-top:22px; text-align:left; }
+.ef-cua__etiqueta{ margin:22px 0 10px; }
+.ef-cua__lista{ list-style:none; margin:28px 0 0; padding:0; border-top:1px solid var(--linea); }
+.ef-cua__lista li{ padding:14px 0; border-bottom:1px solid var(--linea); font-size:15px; line-height:1.55; color:var(--tinta-2); overflow-wrap:anywhere; }
+.ef-cua__lista p{ margin:0; }
+.ef-cua__lista strong{ font-weight:600; color:var(--tinta); }
+.ef-cua__bloque + .ef-cua__bloque{ margin-top:30px; }
+.ef-cua__cita{ margin:12px 0 0; padding:18px 22px; background:var(--crema); border-left:3px solid var(--burdeos); font-size:16.5px; font-weight:500; line-height:1.55; color:var(--tinta); overflow-wrap:anywhere; }
+@media (max-width:640px){
+  .ef-cua__campos--filas{ grid-template-columns:1fr; }
+  .ef-quiz .ef-cua__chip{ flex:1 1 auto; }
+}
+.ef-wiz .ef-cua__campos .ef-textarea{ margin-top:0; min-height:104px; }

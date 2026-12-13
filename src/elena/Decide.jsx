@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { API_FORMULARIOS, PRIVACIDAD, CONTACTO_HORAS, ACADEMIA } from './contenido.js'
+import { CONTACTO_HORAS, ACADEMIA } from './contenido.js'
 import {
   DECIDE, DIMENSIONES, PREGUNTAS, MAX_DIMENSION, MAX_TOTAL, Y_AHORA, SOBRE, resultadoDecide, respuestasDecide,
 } from './decide.js'
-import { dos, utmDeLaUrl, IcoCheck, IcoFlecha, IcoAtras } from './comun.jsx'
+import { dos, enLista, IcoCheck, IcoFlecha, IcoAtras } from './comun.jsx'
+import Contacto, { mandarLead, SIN_CONTACTO } from './Contacto.jsx'
 
 // El formulario del embudo: el lead magnet de Elena, «¿Quién decide realmente
 // cómo vives?», hecho asistente. Una afirmación por pantalla, del 1 al 5 (al
@@ -15,11 +16,7 @@ import { dos, utmDeLaUrl, IcoCheck, IcoFlecha, IcoAtras } from './comun.jsx'
 // Preguntas, etiquetas, tramos y textos son los del PDF de Elena y viven en
 // decide.js. El lead entra en el CRM por el formulario «decide» de HELM.
 
-const TEXTO_CONSENT = 'Acepto que Elena Fontecha trate mis datos para ponerse en contacto conmigo sobre este autodiagnóstico, conforme a su política de privacidad.'
-const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const N = PREGUNTAS.length
-
-const enLista = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`)
 
 // Props opcionales:
 // - onSalir: «Atrás» en la primera pregunta (la landing lo usa para volver al vídeo).
@@ -27,11 +24,7 @@ const enLista = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(
 export default function Decide({ onSalir, origen: origenLanding }) {
   const [r, setR] = useState({})
   const [i, setI] = useState(0) // 0…N-1 = afirmaciones · N = contacto
-  const [nombre, setNombre] = useState('')
-  const [email, setEmail] = useState('')
-  const [telefono, setTelefono] = useState('')
-  const [consent, setConsent] = useState(false)
-  const [intento, setIntento] = useState(false) // pulsó enviar con algo sin rellenar
+  const [datos, setDatos] = useState(SIN_CONTACTO)
   const [estado, setEstado] = useState('form') // form | enviando | ok | error
   const [error, setError] = useState('')
   const [resultado, setResultado] = useState(null)
@@ -60,28 +53,9 @@ export default function Decide({ onSalir, origen: origenLanding }) {
     setR((prev) => ({ ...prev, [q.key]: v }))
   }
 
-
-  const emailOk = RE_EMAIL.test(email.trim())
-  // El teléfono es obligatorio: el equipo de Elena llama a quien envía el
-  // formulario. Validación tolerante: al menos 9 dígitos, se escriban como se
-  // escriban (con +34, espacios, guiones o prefijo de otro país).
-  const telOk = telefono.replace(/\D/g, '').length >= 9
   const completo = PREGUNTAS.every((q) => r[q.key] >= 1)
-  const contactoOk = nombre.trim() && emailOk && telOk && consent
 
-  // Lo que falta para enviar, en el orden de los campos. El botón no se
-  // desactiva: si falta algo, al pulsarlo se dice qué y el foco va al primer
-  // campo pendiente.
-  const faltan = [
-    !nombre.trim() && { id: 'ef-nombre', txt: 'tu nombre' },
-    !emailOk && { id: 'ef-email', txt: email.trim() ? 'un correo válido' : 'tu correo' },
-    !telOk && { id: 'ef-tel', txt: telefono.trim() ? 'un teléfono válido' : 'tu teléfono' },
-    !consent && { id: 'ef-consent', txt: 'marcar la casilla de privacidad' },
-  ].filter(Boolean)
-  const falta = (id) => intento && faltan.some((f) => f.id === id)
-
-  async function enviar(e) {
-    e.preventDefault()
+  async function enviar(contacto) {
     if (estado === 'enviando') return
     // No debería pasar (al contacto se llega respondiendo), pero sin las doce
     // no hay resultado: se vuelve a la primera que falte.
@@ -90,65 +64,38 @@ export default function Decide({ onSalir, origen: origenLanding }) {
       setI(PREGUNTAS.findIndex((q) => !(r[q.key] >= 1)))
       return
     }
-    if (!contactoOk) {
-      setIntento(true)
-      document.getElementById(faltan[0]?.id)?.focus()
-      return
-    }
     setEstado('enviando')
     setError('')
-
     const res = resultadoDecide(r)
-    const resumen = `${res.total}/${MAX_TOTAL} · ${res.tramo.titulo}`
-    const utm = utmDeLaUrl()
     try {
-      // Petición «simple» (text/plain): no dispara la comprobación CORS previa,
-      // que el servidor de HELM no contesta para dominios de fuera. La API lee
-      // el cuerpo como JSON igualmente y responde con Access-Control-Allow-Origin: *.
-      const resp = await fetch(API_FORMULARIOS, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: JSON.stringify({
-          slug: 'elenafontecha',
-          form: DECIDE.form,
-          nombre: nombre.trim(),
-          email: email.trim(),
-          telefono: telefono.trim(),
-          origen: `${origenLanding || 'Landing VSL'} · ${DECIDE.form}`,
-          respuestas: respuestasDecide(r),
-          meta: {
-            origen: `${origenLanding ? `${origenLanding} (web de Elena)` : 'Web de Elena'} · ${DECIDE.form}`,
-            perfil: resumen,
-            url: window.location.href,
-            referrer: document.referrer || '',
-            consentimiento: { aceptado: true, texto: TEXTO_CONSENT, fecha: new Date().toISOString() },
-            ...utm,
-          },
-          ...utm,
-        }),
+      await mandarLead({
+        form: DECIDE.form,
+        contacto,
+        origen: origenLanding,
+        respuestas: respuestasDecide(r),
+        perfil: `${res.total}/${MAX_TOTAL} · ${res.tramo.titulo}`,
       })
-      if (!resp.ok) throw new Error(String(resp.status))
       tocado.current = true
       setResultado(res)
       setEstado('ok')
       // Directa a la formación de Elena: entra sola (ya aceptó la privacidad aquí)
       // y ve arriba su resultado. Datos y resultado van en el fragmento, que no viaja al servidor.
-      window.location.assign(urlAcademiaCon(res))
+      window.location.assign(urlAcademiaCon(res, contacto))
     } catch {
       setEstado('error')
       setError('No hemos podido enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.')
     }
   }
 
-  const primerNombre = nombre.trim().split(/\s+/)[0] || ''
+  const primerNombre = datos.nombre.trim().split(/\s+/)[0] || ''
   // La formación de Elena (su academia): se entra con los datos y el resultado en el fragmento.
-  function urlAcademiaCon(res) {
+  function urlAcademiaCon(res, contacto) {
     const r = {
       t: res.total, m: MAX_TOTAL, ti: res.tramo.titulo, tx: res.tramo.texto, y: Y_AHORA,
       d: res.subtotales.map((s) => ({ n: s.nombre, q: s.pregunta, p: s.puntos, m: MAX_DIMENSION, b: res.bajas.some((b) => b.key === s.key) })),
     }
     const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(r)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-    return `${ACADEMIA}/#${new URLSearchParams({ n: nombre.trim(), e: email.trim(), t: telefono.trim(), ok: '1', r: b64 })}`
+    return `${ACADEMIA}/#${new URLSearchParams({ n: contacto.nombre, e: contacto.email, t: contacto.telefono, ok: '1', r: b64 })}`
   }
 
   // ── Tras el formulario: su resultado ───────────────────────────────────────
@@ -228,52 +175,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
 
       <div className="ef-wiz__paso" key={enContacto ? '__contacto' : actual.key}>
         {enContacto ? (
-          <form onSubmit={enviar} noValidate>
-            <h3 className="ef-wiz__q" ref={titulo} tabIndex={-1}>Tu resultado está listo.</h3>
-            <p className="ef-wiz__sub">Déjanos tus datos y lo verás al momento.</p>
-            <div className="ef-datos">
-              <div className="ef-field">
-                <label htmlFor="ef-nombre">Nombre</label>
-                <input id="ef-nombre" className="ef-input" type="text" autoComplete="name"
-                  value={nombre} onChange={(ev) => setNombre(ev.target.value)} required
-                  aria-invalid={falta('ef-nombre') || undefined} />
-              </div>
-              <div className="ef-grid-2">
-                <div className="ef-field">
-                  <label htmlFor="ef-email">Correo</label>
-                  <input id="ef-email" className="ef-input" type="email" autoComplete="email" inputMode="email"
-                    value={email} onChange={(ev) => setEmail(ev.target.value)} required
-                    aria-invalid={falta('ef-email') || undefined} />
-                </div>
-                <div className="ef-field">
-                  <label htmlFor="ef-tel">Teléfono</label>
-                  <input id="ef-tel" className="ef-input" type="tel" autoComplete="tel" inputMode="tel"
-                    value={telefono} onChange={(ev) => setTelefono(ev.target.value)} required
-                    aria-invalid={falta('ef-tel') || undefined} aria-describedby="ef-tel-ayuda" />
-                  <p className="ef-field__ayuda" id="ef-tel-ayuda">El equipo de Elena te llamará a este número.</p>
-                </div>
-              </div>
-            </div>
-            <label className={`ef-consent${falta('ef-consent') ? ' is-falta' : ''}`}>
-              <input id="ef-consent" type="checkbox" checked={consent} onChange={(ev) => setConsent(ev.target.checked)} />
-              <span>
-                Acepto que Elena Fontecha trate mis datos para ponerse en contacto conmigo sobre este
-                autodiagnóstico, conforme a su{' '}
-                <a href={PRIVACIDAD} target="_blank" rel="noopener noreferrer">política de privacidad</a>.
-              </span>
-            </label>
-            <button className="ef-btn ef-btn--full" type="submit" disabled={estado === 'enviando'}>
-              {estado === 'enviando' ? 'Enviando…' : <>Ver mi resultado <IcoFlecha /></>}
-            </button>
-            {intento && faltan.length ? (
-              <p className="ef-falta" role="alert">Para enviarlo te falta: {enLista(faltan.map((f) => f.txt))}.</p>
-            ) : null}
-            {error ? <p className="ef-error" role="alert">{error}</p> : null}
-            <p className="ef-nota">Tus respuestas las lee Elena. No se comparten con terceros.</p>
-            <div className="ef-wiz__nav ef-dec__nav">
-              <button type="button" className="ef-wiz__atras" onClick={atras}><IcoAtras /> Revisar mis respuestas</button>
-            </div>
-          </form>
+          <Contacto titulo={titulo} valores={datos} onCambio={setDatos} enviando={estado === 'enviando'} error={error} onEnviar={enviar} onAtras={atras} />
         ) : (
           <>
             <p className="ef-dec__donde">
