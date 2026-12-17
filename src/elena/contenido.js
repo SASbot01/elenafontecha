@@ -76,6 +76,21 @@ export const PREGUNTA_GANCHO = '¿Sigo queriendo la vida que estoy construyendo 
 export const CTA = 'Hacer el autodiagnóstico'
 export const CTA_BAJO = '12 preguntas · Unos cinco minutos'
 
+// Las dos opciones de debajo del vídeo. El VSL acaba con «tienes aquí debajo
+// dos…»: el autodiagnóstico, para uno mismo, y la de su equipo («empieza por la
+// que más te interese»).
+// La del equipo abre el cuestionario de empresa (./diagnostico.js, formulario
+// «valor-empresa»). PENDIENTE de Elena: el diagnóstico «cómo ves la salud de tu
+// equipo» del que habla el vídeo. Cuando llegue, va aquí en su lugar.
+export const OPCIONES = {
+  persona: { para: 'Para ti' },
+  equipo: {
+    para: 'Para tu equipo',
+    cta: 'Cuestionario para mi equipo',
+    bajo: '15 preguntas · Unos cinco minutos',
+  },
+}
+
 // Qué se lleva quien responde el autodiagnóstico (bloque 1 de la landing).
 // Los dos primeros salen del PDF de Elena («4 dimensiones para que te veas con
 // claridad. Sin juicios, sin respuestas correctas», «una foto del momento»).
