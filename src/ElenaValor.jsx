@@ -25,10 +25,10 @@ import Legales from './Legales.jsx'
 //   botón caben sin hacer scroll. Lo de debajo solo resuelve dudas.
 // · Un único botón en toda la landing (CTA). Nada de «ver vídeo» + «hacer el
 //   autodiagnóstico»: el vídeo ya está delante.
-// · Sin menú en la cabecera: nada que saque a la persona del camino. En el pie,
-//   solo los tres enlaces legales, que la ley pide siempre a la vista, en
-//   pequeño y en pestaña aparte. La política de privacidad va también en la
-//   casilla de consentimiento del formulario.
+// · Sin menú en la cabecera y sin enlaces en el pie: nada que saque a la
+//   persona del camino. Solo los tres legales, que la ley pide siempre a la
+//   vista: en pequeño y en pestaña aparte. La política de privacidad va también
+//   en la casilla de consentimiento del formulario.
 //
 // El autodiagnóstico (./elena/Decide.jsx) envía el lead al CRM de Elena en
 // HELM (formulario «decide», pipeline «Funnel 1»). Textos de la landing en
