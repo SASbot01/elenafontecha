@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import './elena/elena.css'
-import { REDES, PRIVACIDAD, SKOOL_ABOUT, CENTRO } from './elena/contenido'
+import { REDES, SKOOL_ABOUT, CENTRO } from './elena/contenido'
 import Autodiagnostico from './elena/Autodiagnostico.jsx'
+import Legales from './Legales.jsx'
 import Rueda from './elena/Rueda.jsx'
 import { dos, ir, IcoFlecha } from './elena/comun.jsx'
 
@@ -202,7 +203,7 @@ export default function FormacionGratis() {
         </div>
         <div className="ef-wrap ef-footer__legal">
           <span>© {ANIO} Elena Fontecha</span>
-          <a href={PRIVACIDAD} target="_blank" rel="noopener noreferrer">Política de privacidad</a>
+          <Legales className="ef-footer__enlaces" />
         </div>
       </footer>
     </div>

@@ -481,9 +481,13 @@
 .ef-footer a:hover{ color:#fff; text-decoration:underline; text-underline-offset:3px; }
 .ef-footer__legal{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:20px; padding-bottom:36px; border-top:1px solid rgba(255,255,255,.12); font-size:12.5px; color:rgba(255,255,255,.5); }
 .ef-footer__legal a{ font-size:12.5px; color:rgba(255,255,255,.6); }
+.ef-footer__enlaces{ display:flex; flex-wrap:wrap; gap:8px 20px; }
 
-/* Pie de la landing: sin enlaces */
+/* Pie de la landing: solo los enlaces legales */
 .ef-pie{ padding:20px 0 24px; border-top:1px solid var(--linea); text-align:center; font-size:12px; color:var(--apagado); }
+.ef-pie__legal{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 18px; margin-top:8px; }
+.ef-pie__legal a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.ef-pie__legal a:hover{ color:var(--burdeos); }
 
 /* ── Barra fija (móvil) ──────────────────────────────────────────────────── */
 .ef-fija{ display:none; }

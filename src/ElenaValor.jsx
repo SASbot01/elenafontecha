@@ -6,6 +6,7 @@ import {
 } from './elena/contenido'
 import Decide from './elena/Decide.jsx'
 import Cuaderno from './elena/Cuaderno.jsx'
+import Legales from './Legales.jsx'
 import { autodiagnosticoDe, duraDe } from './elena/autodiagnosticos.js'
 import { Diferente, Ofrezco } from './elena/Propuesta.jsx'
 import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
@@ -24,9 +25,10 @@ import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
 //   botón caben sin hacer scroll. Lo de debajo solo resuelve dudas.
 // · Un único botón en toda la landing (CTA). Nada de «ver vídeo» + «hacer el
 //   autodiagnóstico»: el vídeo ya está delante.
-// · Sin menú en la cabecera y sin enlaces en el pie: nada que saque a la
-//   persona del camino. La política de privacidad se enlaza donde la ley la
-//   pide, en la casilla de consentimiento del formulario.
+// · Sin menú en la cabecera: nada que saque a la persona del camino. En el pie,
+//   solo los tres enlaces legales, que la ley pide siempre a la vista, en
+//   pequeño y en pestaña aparte. La política de privacidad va también en la
+//   casilla de consentimiento del formulario.
 //
 // El autodiagnóstico (./elena/Decide.jsx) envía el lead al CRM de Elena en
 // HELM (formulario «decide», pipeline «Funnel 1»). Textos de la landing en
@@ -366,9 +368,12 @@ export default function ElenaValor() {
         </div>
       </main>
 
-      {/* Pie: sin enlaces. */}
+      {/* Pie: solo los enlaces legales, que son obligatorios. */}
       <footer className="ef-pie">
-        <div className="ef-wrap">© {ANIO} Elena Fontecha · Desarrollo personal y liderazgo</div>
+        <div className="ef-wrap">
+          © {ANIO} Elena Fontecha · Desarrollo personal y liderazgo
+          <Legales className="ef-pie__legal" />
+        </div>
       </footer>
     </div>
   )

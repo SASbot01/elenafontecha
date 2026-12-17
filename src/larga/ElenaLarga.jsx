@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import './larga.css'
 import {
-  VIDEO_SRC, VIDEO_POSTER, VIDEO_MINUTOS, VIDEO_EMBED, REDES, PRIVACIDAD, PREGUNTA_GANCHO,
+  VIDEO_SRC, VIDEO_POSTER, VIDEO_MINUTOS, VIDEO_EMBED, REDES, PREGUNTA_GANCHO,
   PARA_TI, NO_ES_PARA_TI, CENTRO, METODO, DIMENSIONES, CIFRAS, CREDENCIALES, TRAYECTORIA, PASOS, FAQ,
 } from './contenido.js'
 import Autodiagnostico from './Autodiagnostico.jsx'
+import Legales from '../Legales.jsx'
 import Rueda from '../elena/Rueda.jsx'
 import { Diferente, Ofrezco } from '../elena/Propuesta.jsx'
 import { dos, ir, IcoPlay, IcoCheck, IcoFlecha } from '../elena/comun.jsx'
@@ -496,7 +497,7 @@ export default function ElenaLarga() {
         </div>
         <div className="ef-wrap ef-footer__legal">
           <span>© {ANIO} Elena Fontecha</span>
-          <a href={PRIVACIDAD} target="_blank" rel="noopener noreferrer">Política de privacidad</a>
+          <Legales className="ef-footer__enlaces" />
         </div>
       </footer>
 
