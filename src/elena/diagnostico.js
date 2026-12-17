@@ -488,7 +488,7 @@ const RECOMENDACIONES = {
   },
   mandos: {
     titulo: 'Desarrollo de mandos',
-    texto: 'Delegar, dar feedback y manejar la presión: lo que más cuesta a quien estrena responsabilidad o dirige equipos en primera línea.',
+    texto: 'Delegar, dar feedback y aguantar la presión: lo que más cuesta a quien estrena responsabilidad o dirige equipos en primera línea.',
   },
   inicial: {
     titulo: 'Un diagnóstico inicial con dirección',
