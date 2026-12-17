@@ -6,10 +6,10 @@ import {
 } from './elena/contenido'
 import Decide from './elena/Decide.jsx'
 import Cuaderno from './elena/Cuaderno.jsx'
-import Legales from './Legales.jsx'
 import { autodiagnosticoDe, duraDe } from './elena/autodiagnosticos.js'
 import { Diferente, Ofrezco } from './elena/Propuesta.jsx'
 import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
+import Legales from './Legales.jsx'
 
 // Embudo de Elena Fontecha (repo SASbot01/elenafontecha): un solo camino.
 //
