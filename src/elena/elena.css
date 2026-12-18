@@ -455,8 +455,9 @@
 /* «¿Y ahora?», con su firma, y la nota final */
 .ef-dec__carta{ margin-top:12px; }
 .ef-dec__firma{ margin:16px 0 0; font-size:15.5px; color:var(--apagado); }
-.ef-dec__sobre{ margin:28px 0 0; font-size:12.5px; line-height:1.65; color:var(--apagado); }
-.ef-dec__sobre strong{ font-weight:700; color:var(--tinta-2); }
+.ef-dec__sobre{ margin:32px 0 0; padding-top:16px; border-top:1px solid var(--linea, #E8E2DF); font-size:12.5px; line-height:1.65; color:var(--apagado); }
+.ef-dec__sobre p{ margin:0; }
+.ef-dec__sobre-t{ margin-bottom:4px !important; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-2); }
 @media (max-width:640px){
   .ef-dec__dims ul{ grid-template-columns:1fr; gap:20px; }
   .ef-dec__donde{ font-size:14px; }

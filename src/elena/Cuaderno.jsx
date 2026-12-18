@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ACADEMIA, CONTACTO_HORAS } from './contenido.js'
 import { pantallasDe, preguntasDe } from './autodiagnosticos.js'
-import { SOBRE } from './decide.js'
+import { SOBRE, SOBRE_CON_FECHA } from './decide.js'
 import { dos, enLista, IcoCheck, IcoFlecha, IcoAtras } from './comun.jsx'
 import Contacto, { mandarLead, SIN_CONTACTO } from './Contacto.jsx'
 
@@ -206,7 +206,7 @@ export default function Cuaderno({ auto, onSalir, origen }) {
           <p className="ef-res__paso-d">Sus clases y sus cuadernos de trabajo. Entras con los datos que acabas de dejar.</p>
           <a className="ef-btn ef-btn--full" href={academia}>Entrar en la formación <IcoFlecha /></a>
         </div>
-        <p className="ef-dec__sobre"><strong>Sobre este autodiagnóstico.</strong> {SOBRE}</p>
+        <div className="ef-dec__sobre"><p className="ef-dec__sobre-t">Sobre este documento</p><p>{auto.n === 7 ? SOBRE_CON_FECHA : SOBRE}</p></div>
       </div>
     )
   }
