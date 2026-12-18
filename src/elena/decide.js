@@ -155,7 +155,10 @@ export const Y_AHORA = [
 
 // «Sobre este documento», del PDF (sin esas dos primeras palabras, «Este
 // documento», que en la web no tienen a qué referirse).
-export const SOBRE = 'Sale de mi experiencia acompañando procesos de coaching y de mi propia trayectoria. No es una verdad sobre ti: es una foto del momento en que lo has hecho. Si lo repites más adelante te saldrá otra cosa, y eso no significa que una de las dos esté mal — significa que has cambiado, o que ese día pesaba algo distinto. No es un test validado ni un diagnóstico.'
+// «Sobre este documento»: el texto con el que cierran los PDF de Elena, tal cual (18-dic-2026). La frase del
+// bloque 04 solo va en «Lo que decidiste una vez» (/metodocentro7), el único que pide ponerle fecha.
+export const SOBRE = 'Este documento sale de mi experiencia acompañando procesos de coaching y de mi propia trayectoria. No es una verdad sobre ti: es una foto del momento en que lo has hecho. Si lo repites más adelante te saldrá otra cosa, y eso no significa que una de las dos esté mal — significa que has cambiado, o que ese día pesaba algo distinto. No es un test validado ni un diagnóstico.'
+export const SOBRE_CON_FECHA = SOBRE.replace('No es un test validado', 'Por eso el bloque 04 te pide que le pongas fecha. No es un test validado')
 
 // Cómo se guarda una respuesta en el CRM: «3 · A veces».
 export const comoTexto = (q, v) => `${v} · ${q.escala[v - 1]}`

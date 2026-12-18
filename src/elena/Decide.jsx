@@ -157,7 +157,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
           </p>
           </div>
 
-        <p className="ef-dec__sobre"><strong>Sobre este autodiagnóstico.</strong> {SOBRE}</p>
+        <div className="ef-dec__sobre"><p className="ef-dec__sobre-t">Sobre este documento</p><p>{SOBRE}</p></div>
       </div>
     )
   }
