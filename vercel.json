@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/login", "destination": "https://formacion.elenafontecha.app/login", "permanent": false },
+    { "source": "/login/", "destination": "https://formacion.elenafontecha.app/login", "permanent": false },
     { "source": "/como-trabajo", "destination": "/", "permanent": false },
     { "source": "/mi-trayectoria", "destination": "/", "permanent": false },
     { "source": "/testimonios", "destination": "/", "permanent": false },
