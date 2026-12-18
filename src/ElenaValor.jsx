@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import './elena/elena.css'
 import {
-  VIDEO_SRC, VIDEO_POSTER, VIDEO_MINUTOS, VIDEO_EMBED, PREGUNTA_GANCHO, CTA, CTA_BAJO,
+  VIDEO_SRC, VIDEO_POSTER, VIDEO_MINUTOS, VIDEO_EMBED, PREGUNTA_GANCHO, CTA, CTA_BAJO, OPCIONES,
   TE_LLEVAS, TE_LLEVAS_PDF, PARA_TI, NO_ES_PARA_TI, CIFRAS, TRAYECTORIA,
 } from './elena/contenido'
 import Decide from './elena/Decide.jsx'
 import Cuaderno from './elena/Cuaderno.jsx'
+import Autodiagnostico from './elena/Autodiagnostico.jsx'
+import { TIPO_EMPRESA } from './elena/diagnostico.js'
 import { autodiagnosticoDe, duraDe } from './elena/autodiagnosticos.js'
 import { Diferente, Ofrezco } from './elena/Propuesta.jsx'
 import { dos, IcoPlay, IcoCheck, IcoFlecha } from './elena/comun.jsx'
@@ -13,7 +15,9 @@ import Legales from './Legales.jsx'
 
 // Embudo de Elena Fontecha (repo SASbot01/elenafontecha): un solo camino.
 //
-//   ① Landing: el vídeo (una única VSL) y UN botón, repetido.
+//   ① Landing: el vídeo (una única VSL) y, debajo, las dos opciones con las que
+//      termina: el autodiagnóstico (para ti) y el cuestionario de tu equipo.
+//      En el resto de la página, UN botón repetido, el del autodiagnóstico.
 //   ② Autodiagnóstico: a pantalla completa, una afirmación por pantalla. Es su
 //      lead magnet, «¿Quién decide realmente cómo vives?» (12 afirmaciones en
 //      cuatro dimensiones, del 1 al 5).
@@ -23,8 +27,9 @@ import Legales from './Legales.jsx'
 // Reglas del embudo (no romperlas al añadir cosas):
 // · Lo primero que se ve tiene que bastar para convertir: titular, vídeo y
 //   botón caben sin hacer scroll. Lo de debajo solo resuelve dudas.
-// · Un único botón en toda la landing (CTA). Nada de «ver vídeo» + «hacer el
-//   autodiagnóstico»: el vídeo ya está delante.
+// · Bajo el vídeo, solo las dos opciones que anuncia el vídeo; más abajo, un
+//   único botón (CTA). Nada de «ver vídeo» + «hacer el autodiagnóstico»: el
+//   vídeo ya está delante.
 // · Sin menú en la cabecera y sin enlaces en el pie: nada que saque a la
 //   persona del camino. Solo los tres legales, que la ley pide siempre a la
 //   vista: en pequeño y en pestaña aparte. La política de privacidad va también
@@ -41,7 +46,10 @@ const ANIO = new Date().getFullYear()
 // El autodiagnóstico tiene su propia dirección: sirve para enlazarlo directo
 // (correos, Skool) y para que «atrás» en el navegador vuelva a la landing.
 const HASH = '#autodiagnostico'
-const enQuiz = () => window.location.hash === HASH
+// El cuestionario del equipo, la segunda opción del vídeo, también tiene la suya.
+const HASH_EQUIPO = '#equipo'
+// Qué pantalla toca: 'persona', 'equipo' o false (la landing).
+const enQuiz = () => ({ [HASH]: 'persona', [HASH_EQUIPO]: 'equipo' }[window.location.hash] || false)
 
 // Qué autodiagnóstico toca, por la dirección: /metodocentro → el de siempre
 // («¿Quién decide realmente cómo vives?»); /metodocentro<n> → el del PDF n
@@ -150,11 +158,29 @@ function Cta({ onClick, bajo, claro = false }) {
   )
 }
 
+// Debajo del vídeo: las dos opciones con las que termina el VSL.
+function Opciones({ onPersona, onEquipo, bajo }) {
+  return (
+    <div className="ef-dos">
+      <div className="ef-dos__op">
+        <p className="ef-dos__para">{OPCIONES.persona.para}</p>
+        <button type="button" className="ef-btn" onClick={onPersona}>{CTA} <IcoFlecha /></button>
+        <p className="ef-cta__bajo">{bajo}</p>
+      </div>
+      <div className="ef-dos__op">
+        <p className="ef-dos__para">{OPCIONES.equipo.para}</p>
+        <button type="button" className="ef-btn ef-btn--ghost" onClick={onEquipo}>{OPCIONES.equipo.cta} <IcoFlecha /></button>
+        <p className="ef-cta__bajo">{OPCIONES.equipo.bajo}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function ElenaValor() {
   const raiz = useRef(null)
   const video = useRef(null)
   const [auto, setAuto] = useState(cualToca) // el autodiagnóstico del PDF, o null = el de siempre
-  const [quiz, setQuiz] = useState(enQuiz) // false = landing · true = autodiagnóstico
+  const [quiz, setQuiz] = useState(enQuiz) // false = landing · 'persona' = autodiagnóstico · 'equipo' = cuestionario del equipo
   const [pasadoHero, setPasadoHero] = useState(false)
 
   useAparecer(raiz)
@@ -195,11 +221,12 @@ export default function ElenaValor() {
   // paso; si se entró directo por su enlace, se cambia la dirección sin salir.
   const empujado = useRef(false)
 
-  function empezar() {
+  function abrir(cual) {
     video.current?.pause()
-    if (!enQuiz()) { window.history.pushState(null, '', HASH); empujado.current = true }
-    setQuiz(true)
+    if (!enQuiz()) { window.history.pushState(null, '', cual === 'equipo' ? HASH_EQUIPO : HASH); empujado.current = true }
+    setQuiz(cual)
   }
+  const empezar = () => abrir('persona')
 
   // «Atrás» en la primera pregunta: de vuelta a la landing (y al vídeo).
   function volver() {
@@ -235,10 +262,10 @@ export default function ElenaValor() {
                 Se puede construir una trayectoria sólida sin detenerse a comprobar si seguimos
                 queriendo lo que construimos.{' '}
               </span>
-              Mira el vídeo y haz el autodiagnóstico.
+              Mira el vídeo y elige por dónde empezar.
             </p>
             <div className="ef-vsl__video"><Video refVideo={video} /></div>
-            <Cta onClick={empezar} bajo={bajo} />
+            <Opciones onPersona={empezar} onEquipo={() => abrir('equipo')} bajo={bajo} />
             <p className="ef-vsl__cred">
               <strong>Elena Fontecha.</strong> +25 años de trayectoria directiva. Ex Directora General
               Adjunta Ejecutiva y Secretaria del Consejo de Administración de PortAventura.
@@ -361,10 +388,15 @@ export default function ElenaValor() {
       </div>
 
       {/* ── ② Autodiagnóstico y ③ el resultado ───────────────────────── */}
-      {/* Montado siempre: si vuelve al vídeo, no pierde lo respondido. */}
-      <main className="ef-quiz" hidden={!quiz}>
+      {/* Montados siempre: si vuelve al vídeo, no pierde lo respondido. */}
+      <main className="ef-quiz" hidden={quiz !== 'persona'}>
         <div className="ef-wrap ef-quiz__in">
           {auto ? <Cuaderno key={auto.n} auto={auto} onSalir={volver} /> : <Decide onSalir={volver} />}
+        </div>
+      </main>
+      <main className="ef-quiz" hidden={quiz !== 'equipo'}>
+        <div className="ef-wrap ef-quiz__in">
+          <Autodiagnostico tipo={TIPO_EMPRESA} onSalir={volver} />
         </div>
       </main>
 

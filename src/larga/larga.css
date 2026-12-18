@@ -163,6 +163,10 @@
 }
 .ef-oscuro__head{ max-width:680px; margin:0 auto 48px; }
 .ef-oscuro__video{ max-width:960px; margin:0 auto 44px; }
+/* Bajo el vídeo: las dos opciones con las que termina el VSL */
+.ef-oscuro__dos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:22px 16px; max-width:720px; margin:0 auto; text-align:center; }
+.ef-oscuro__dos .ef-eyebrow{ justify-content:center; margin-bottom:12px; }
+.ef-oscuro__dos .ef-btn{ width:100%; }
 
 .ef-video{
   position:relative; aspect-ratio:16/9; width:100%; border-radius:3px; overflow:hidden;

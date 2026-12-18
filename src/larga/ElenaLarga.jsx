@@ -232,10 +232,21 @@ export default function ElenaLarga() {
             </p>
           </div>
           <div className="ef-oscuro__video" data-ap><Video /></div>
-          <div className="ef-centro">
-            <button type="button" className="ef-btn ef-btn--claro" onClick={() => ir('diagnostico')}>
-              Ir al autodiagnóstico <IcoFlecha />
-            </button>
+          {/* Las dos opciones con las que termina el VSL. La del equipo abre su
+              cuestionario en el embudo corto (/metodocentro/#equipo). */}
+          <div className="ef-oscuro__dos">
+            <div>
+              <p className="ef-eyebrow ef-eyebrow--claro">Para ti</p>
+              <button type="button" className="ef-btn ef-btn--claro" onClick={() => ir('diagnostico')}>
+                Ir al autodiagnóstico <IcoFlecha />
+              </button>
+            </div>
+            <div>
+              <p className="ef-eyebrow ef-eyebrow--claro">Para tu equipo</p>
+              <a className="ef-btn ef-btn--claro" href="/metodocentro/#equipo">
+                Cuestionario para mi equipo <IcoFlecha />
+              </a>
+            </div>
           </div>
         </div>
       </section>

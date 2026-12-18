@@ -85,9 +85,12 @@ function Agenda({ url, primerNombre, onVolver }) {
 // - destino: al enviar, en vez de la lectura, se lleva a la persona ahí
 //   (landing de la formación gratis).
 // - origen: etiqueta de origen del lead en el CRM.
-export default function Autodiagnostico({ onSalir, destino, origen: origenLanding }) {
-  const [r, setR] = useState({})
-  const [i, setI] = useState(0)
+// - tipo: la respuesta a la puerta ya dada (TIPO_EMPRESA en la landing, donde se
+//   elige con un botón): se empieza en la primera pregunta de esa rama.
+export default function Autodiagnostico({ onSalir, destino, origen: origenLanding, tipo }) {
+  const primero = tipo ? 1 : 0
+  const [r, setR] = useState(() => (tipo ? { [PUERTA.key]: tipo } : {}))
+  const [i, setI] = useState(primero)
   const [nombre, setNombre] = useState('')
   const [email, setEmail] = useState('')
   const [telefono, setTelefono] = useState('')
@@ -123,7 +126,7 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
   }, [i, estado, enAgenda])
 
   const siguiente = () => { tocado.current = true; setI((x) => x + 1) }
-  const atras = () => { tocado.current = true; setI((x) => Math.max(0, x - 1)) }
+  const atras = () => { tocado.current = true; setI((x) => Math.max(primero, x - 1)) }
 
   function elegirUno(q, v) {
     if (avanzando.current) return
@@ -473,8 +476,8 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
             )}
 
             <div className="ef-wiz__nav">
-              {i > 0 || onSalir ? (
-                <button type="button" className="ef-wiz__atras" onClick={i > 0 ? atras : onSalir}><IcoAtras /> Atrás</button>
+              {i > primero || onSalir ? (
+                <button type="button" className="ef-wiz__atras" onClick={i > primero ? atras : onSalir}><IcoAtras /> Atrás</button>
               ) : <span />}
               {actual.tipo === 'varios' ? (
                 <button type="button" className="ef-btn" onClick={siguiente} disabled={vacio(r[actual.key])}>
