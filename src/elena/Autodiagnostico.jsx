@@ -6,6 +6,7 @@ import {
   PUERTA, RAMAS, ramaDe, preguntasVisibles, totalEstimado, texto, valorDe, diagnosticoPersona, diagnosticoEmpresa,
 } from './diagnostico.js'
 import { dos, utmDeLaUrl, IcoCheck, IcoFlecha, IcoAtras } from './comun.jsx'
+import { lead } from '../medicion.js'
 
 // El autodiagnóstico de Elena como asistente: una pregunta por pantalla.
 //
@@ -216,6 +217,7 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
+      await lead(RAMAS[rama].form)
       tocado.current = true
       setResultado({ rama, ...diag })
       setEstado('ok')

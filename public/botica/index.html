@@ -833,6 +833,7 @@ alta.addEventListener("submit",async e=>{
         meta:{origen:"Botica de Navidad (web de Elena)",url:location.href,referrer:document.referrer||"",
           consentimiento:{aceptado:true,texto:"Acepto que Elena Fontecha trate mis datos para darme acceso a su comunidad gratuita y escribirme sobre ella, según su política de privacidad."},...u},...u})}),
         new Promise(r=>setTimeout(r,6000))]);
+      if(window.efLead)await window.efLead("botica");
     }catch(err){/* La formación también apunta el alta en el CRM: no se pierde. */}
   }
   burst(innerWidth/2,altaBtn.getBoundingClientRect().top,"gold",40);

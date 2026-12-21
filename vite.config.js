@@ -1,5 +1,5 @@
 import { resolve } from 'node:path'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { AUTODIAGNOSTICOS } from './src/elena/autodiagnosticos.js'
@@ -41,13 +41,32 @@ function metodocentros() {
   }
 }
 
+// /botica/ es HTML estático (public/): no pasa por Vite. Si hay píxel, se le
+// mete el mismo código de src/medicion.js al final, con el ID ya puesto.
+function boticaMedicion(pixel) {
+  let salida
+  return {
+    name: 'botica-medicion',
+    configResolved(c) { salida = resolve(c.root, c.build.outDir) },
+    closeBundle() {
+      if (!pixel) return
+      const ruta = resolve(salida, 'botica/index.html')
+      const html = readFileSync(ruta, 'utf8')
+      if (!html.includes('</body>')) throw new Error('botica-medicion: no encuentro </body> en botica/index.html')
+      const codigo = readFileSync(resolve(__dirname, 'src/medicion.js'), 'utf8').replace(/^export /gm, '')
+      const script = `<script>\n${codigo}\niniciaMedicion(${JSON.stringify(pixel)})\n</script>\n</body>`
+      writeFileSync(ruta, html.replace('</body>', () => script))
+    },
+  }
+}
+
 // Las páginas de la web: la web larga, que explica el método (/), el embudo
 // corto con la VSL y el autodiagnóstico (/metodocentro/), la landing de la
 // formación gratis (/formacion-gratis/) y las tres legales (/legales/…), que son
 // HTML sin JavaScript. /login no es una página: vercel.json lo manda a la pantalla
 // de entrar de la formación (formacion.elenafontecha.app/login).
-export default defineConfig({
-  plugins: [react(), metodocentros()],
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), metodocentros(), boticaMedicion(loadEnv(mode, process.cwd(), 'VITE_').VITE_META_PIXEL_ID || '')],
   build: {
     rollupOptions: {
       input: {
@@ -60,4 +79,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

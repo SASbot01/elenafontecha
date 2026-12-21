@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { API_FORMULARIOS, PRIVACIDAD } from './contenido.js'
+import { lead } from '../medicion.js'
 import { enLista, utmDeLaUrl, IcoFlecha, IcoAtras } from './comun.jsx'
 
 // El último paso de los autodiagnósticos de /metodocentro (Decide.jsx y
@@ -36,6 +37,7 @@ export async function mandarLead({ form, contacto, origen, respuestas, perfil })
     }),
   })
   if (!resp.ok) throw new Error(String(resp.status))
+  await lead(form)
 }
 
 export const SIN_CONTACTO = { nombre: '', email: '', telefono: '', consent: false }
