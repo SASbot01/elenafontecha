@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Botica de Navidad · Elena Fontecha</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Seis frascos, seis fórmulas. Elige el que más necesites esta Navidad y destápalo. Un regalo de Elena Fontecha.">
+<meta name="theme-color" content="#F2EEE9">
+<link rel="preload" href="/botica/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/botica/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Elena Fontecha">
+<meta property="og:title" content="La Botica de Navidad">
+<meta property="og:description" content="¿Y a ti qué te traigo? Seis frascos, seis fórmulas. Elige el tuyo y destápalo.">
+<meta property="og:url" content="https://elenafontecha.app/botica/">
+<meta property="og:image" content="https://elenafontecha.app/botica/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* ============================================================
+   LA BOTICA DE NAVIDAD · Elena Fontecha
+   Colores de marca y tipografías (editar aquí)
+   ============================================================ */
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(/botica/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(/botica/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;font-display:swap;src:url(/botica/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:italic;font-display:swap;src:url(/botica/fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-style:normal;font-display:swap;src:url(/botica/fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-style:normal;font-display:swap;src:url(/botica/fonts/jost-latin-500-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bur:#4F1828;--bur-d:#3A111C;--cream:#F2EEE9;--paper:#FBF7F0;--gold:#C9A961;--gold-t:#8A6A2A;--fir:#2F4A3A;--ink:#1F1F1F;--soft:#5E514C;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.08}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--bur);outline-offset:4px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app{transition:filter .6s ease,transform .6s ease}
+body.is-open #app{filter:blur(7px) saturate(.9);transform:scale(.985)}
+body.is-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Definiciones SVG compartidas (gradientes del cristal, corcho y papel) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-glass" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".62"/>
+      <stop offset=".12" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".86" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="g-hl" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".8" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g-cork" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#8E623C"/>
+      <stop offset=".35" stop-color="#C99B68"/>
+      <stop offset=".7" stop-color="#B4844F"/>
+      <stop offset="1" stop-color="#7C5432"/>
+    </linearGradient>
+    <linearGradient id="g-paper" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#FCF8F0"/>
+      <stop offset="1" stop-color="#EFE5D3"/>
+    </linearGradient>
+    <radialGradient id="g-shadow">
+      <stop offset="0" stop-color="#3A1C12" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#3A1C12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-warm">
+      <stop offset="0" stop-color="#FFE7B0" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#F5B65E" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#F5B65E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-halo">
+      <stop offset="0" stop-color="#FFE6A8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFE6A8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-gold" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#E9D18F"/>
+      <stop offset=".5" stop-color="#C9A961"/>
+      <stop offset="1" stop-color="#9C7A36"/>
+    </linearGradient>
+    <linearGradient id="g-box" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#8A2D3B"/>
+      <stop offset="1" stop-color="#4E1520"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="app">
+
+<!-- ===================== PANTALLA 1 · LA FELICITACIÓN ===================== -->
+<style>
+.scene{position:relative;overflow:hidden;padding:clamp(104px,14vw,130px) 20px 24px;text-align:center;background:
+ radial-gradient(60% 50% at 50% 0%,rgba(201,169,97,.22),transparent 70%),
+ radial-gradient(40% 40% at 10% 30%,rgba(255,226,170,.25),transparent 70%),
+ radial-gradient(40% 40% at 90% 30%,rgba(255,226,170,.22),transparent 70%),var(--cream)}
+.branch{position:absolute;top:-24px;width:clamp(190px,34vw,420px);pointer-events:none}
+.branch.l{left:-40px}.branch.r{right:-40px;transform:scaleX(-1)}
+.bokeh{position:absolute;inset:0;pointer-events:none}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.8),rgba(255,214,140,0) 68%);animation:tw 6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.85)}}
+.scene>h1,.scene>h2,.scene>.orn{position:relative}
+.firma{position:relative;margin:0 0 18px;font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold-t)}
+.firma span{color:var(--bur)}
+.title{font-size:clamp(34px,7vw,64px);color:var(--bur);letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-wrap:balance}
+.scene>.firma{position:relative}
+.orn{display:block;width:150px;height:18px;margin:16px auto 18px}
+.sub{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(27px,4.6vw,42px);color:var(--ink);line-height:1.15}
+</style>
+<header class="scene">
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+  <svg class="branch l" id="branchL" viewBox="0 0 420 260" aria-hidden="true"></svg>
+  <svg class="branch r" id="branchR" viewBox="0 0 420 260" aria-hidden="true"></svg>
+  <p class="firma"><span>Elena Fontecha</span> · Navidad 2026</p>
+  <h1 class="title">La Botica de Navidad</h1>
+  <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="#C9A961" stroke-width="1"/><path d="M75 1 83 9 75 17 67 9Z" fill="none" stroke="#C9A961" stroke-width="1.2"/><circle cx="75" cy="9" r="2.2" fill="#C9A961"/></svg>
+  <h2 class="sub">¿Qué te vendría bien esta Navidad?</h2>
+</header>
+
+<style>
+.letter{position:relative;max-width:620px;margin:8px auto 0;padding:clamp(30px,5vw,46px) clamp(22px,5vw,52px) clamp(26px,4vw,36px);text-align:center;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 26px 50px -30px rgba(70,30,20,.5),0 2px 6px rgba(70,30,20,.08)}
+.letter::before{content:"";position:absolute;inset:10px;border:1px solid rgba(79,24,40,.18);pointer-events:none}
+.letter::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,169,97,.4);pointer-events:none}
+@media(max-width:660px){.letter{margin-inline:14px}}
+.letter p{position:relative;z-index:1;margin:0 0 .9em;font-size:18px;color:#4A403C}
+.letter .ask{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(24px,3.6vw,30px);line-height:1.22;color:var(--bur);margin:1.2em 0}
+.letter .doses{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;color:var(--ink)}
+.letter .pick{font-weight:500;color:var(--ink)}
+.warn{position:relative;z-index:1;display:inline-block;margin-top:6px;padding:10px 18px;border:1px solid rgba(79,24,40,.25);border-radius:2px;font-size:15px;line-height:1.45;color:var(--soft);background:rgba(251,247,240,.7)}
+.warn b{font-weight:500;color:var(--bur)}
+</style>
+<section class="letter" aria-label="Felicitación">
+  <p>Seguramente ya has pensado en los regalos de casi todo el mundo.</p>
+  <p>Incluso en el de esa persona que tiene de todo y a la que nunca sabes qué regalar.</p>
+  <p>Pero tengo curiosidad por saber una cosa.</p>
+  <p class="ask">¿Qué te regalarías tú si pudieras pedir algo que no se compra?</p>
+  <p>Este año he preparado seis fórmulas muy especiales.</p>
+  <p class="doses">Una dosis de valentía, un poquito de calma, una buena ración de ilusión…</p>
+  <p class="pick">Elige el frasco que más necesites y destápalo.</p>
+  <p class="warn"><b>Advertencia:</b> para que haga efecto tendrás que poner algo de tu parte.</p>
+</section>
+
+<!-- ===================== LOS SEIS FRASCOS ===================== -->
+<style>
+.botica{position:relative;margin-top:18px;padding:34px 0 30px;background:
+ radial-gradient(70% 60% at 50% 35%,rgba(255,230,180,.55),transparent 75%),
+ linear-gradient(#F2EEE9,#EADFD0 55%,#E4D6C3)}
+.garland{display:block;width:100%;height:56px;position:absolute;top:0;left:0}
+.garland .b{animation:glow 3.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+.shelves{list-style:none;margin:0 auto;padding:22px 10px 0;max-width:1240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+@media(min-width:640px){.shelves{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:24px}}
+@media(min-width:1040px){.shelves{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:0}}
+.shelves li{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:24px}
+/* tablón de madera bajo cada fila */
+.shelves li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:
+ linear-gradient(#B98A5E 0 5px,#9A6A42 5px 9px,#7E5333 9px 100%);
+ box-shadow:0 10px 18px -8px rgba(60,30,15,.45)}
+.shelves li::before{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;z-index:1;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 37px,rgba(60,30,15,.25) 37px 38px,transparent 38px 91px,rgba(255,235,200,.25) 91px 92px)}
+.jar{position:relative;z-index:2;display:block;width:100%;max-width:210px;padding:0;margin:0 0 -4px;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.jar svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+.jar .live *{animation-play-state:paused}
+.jar .hint{position:absolute;left:50%;top:-2px;transform:translate(-50%,6px);white-space:nowrap;font:italic 500 17px/1 var(--serif);color:var(--bur);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+@media(hover:hover){
+ .jar:hover svg,.jar:focus-visible svg{transform:translateY(-10px);filter:drop-shadow(0 0 14px rgba(255,214,140,.85)) brightness(1.05)}
+ .jar:hover .live *,.jar:focus-visible .live *{animation-play-state:running}
+ .jar:hover .hint,.jar:focus-visible .hint{opacity:1;transform:translate(-50%,-4px)}
+}
+@media(hover:none){.jar .live *{animation-play-state:running;animation-duration:calc(var(--d,4s)*1.6)!important}}
+.jar:active svg{transform:translateY(-6px) scale(.98)}
+.jar.opened .seal{opacity:1}
+.seal{opacity:0;transition:opacity .4s}
+.tap{margin:26px auto 0;text-align:center;font:italic 500 19px/1.3 var(--serif);color:var(--soft);padding:0 20px}
+</style>
+<section class="botica" aria-labelledby="botica-h">
+  <h2 id="botica-h" class="sr">Los seis frascos</h2>
+  <svg class="garland" id="garland" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <ul class="shelves" id="shelves"></ul>
+  <p class="tap" id="tapHint">Pulsa un frasco para destaparlo.</p>
+</section>
+
+<style>
+.foot{padding:28px 20px 40px;text-align:center;font:italic 500 20px/1.4 var(--serif);color:var(--bur);background:#E4D6C3}
+.foot small{display:block;margin-top:4px;font:400 13px/1.4 var(--sans);color:var(--soft);font-style:normal}
+</style>
+<footer class="foot">Elena Fontecha<small>Navidad 2026</small></footer>
+</div><!-- /#app -->
+
+<!-- ===================== ESCENARIO · FRASCO ABIERTO ===================== -->
+<style>
+.stage{position:fixed;inset:0;z-index:50;overflow-y:auto;overscroll-behavior:contain;background:rgba(242,238,233,.55);-webkit-overflow-scrolling:touch}
+.stage[hidden]{display:none}
+@media(max-width:899px){.close{width:44px;padding:0;justify-content:center;font-size:0;gap:0}}
+.close{position:fixed;top:12px;right:12px;z-index:60;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid rgba(79,24,40,.3);border-radius:999px;background:rgba(251,247,240,.92);font-size:14px;color:var(--bur)}
+.grid{display:grid;gap:8px;max-width:1080px;margin:0 auto;padding:64px 16px 40px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;padding-top:80px}.hero{position:sticky;top:90px}}
+.hero{display:flex;justify-content:center}
+.hero .holder{width:min(62vw,300px);transform-origin:top left;will-change:transform}
+@media(min-width:900px){.hero .holder{width:min(30vw,360px)}}
+.hero svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,214,140,.7))}
+.hero .cork-g{transition:transform .75s cubic-bezier(.3,1.4,.4,1)}
+.hero.uncorked .cork-g{transform:translate(28px,-74px) rotate(22deg)}
+.hero .live *{animation-play-state:running}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+<style>
+/* Tarjeta de fórmula magistral */
+.formula{position:relative;background:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");padding:clamp(26px,5vw,48px) clamp(20px,5vw,52px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 24px 50px -22px rgba(70,30,20,.45),0 2px 6px rgba(70,30,20,.12);border-radius:3px}
+.formula::before{content:"";position:absolute;inset:10px;border:1px solid rgba(79,24,40,.22);pointer-events:none}
+.formula::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,169,97,.45);pointer-events:none}
+.fno{margin:0;font:italic 500 19px/1.2 var(--serif);color:var(--gold-t)}
+.fname{font-size:clamp(46px,9vw,68px);color:var(--bur);margin:2px 0 6px}
+.fcont{margin:0 0 22px;font:italic 500 clamp(22px,3.4vw,27px)/1.3 var(--serif);color:var(--ink)}
+.rule{height:1px;margin:0 0 20px;background:linear-gradient(90deg,var(--gold),rgba(201,169,97,0))}
+.fsec{margin:0 0 18px}
+.fsec h3{font:600 italic 21px/1.2 var(--serif);color:var(--bur);margin:0 0 4px}
+.fsec p{margin:0 0 .6em;color:var(--ink)}
+.fsec.side{padding:14px 16px;background:rgba(201,169,97,.12);border-radius:2px}
+.fsec.side h3{color:var(--gold-t)}
+.fsec.side p{font-style:italic;color:var(--soft);margin:0}
+.dose{position:relative;margin:26px -4px 0;padding:24px 22px;background:var(--bur);color:var(--cream);border-radius:2px;box-shadow:0 0 0 1px var(--gold) inset,0 0 0 5px var(--bur) inset,0 0 0 6px rgba(201,169,97,.5) inset}
+.dose span{display:block;font:italic 500 18px/1.2 var(--serif);color:var(--gold)}
+.dose p{margin:8px 0 0;font:600 clamp(24px,3.6vw,30px)/1.2 var(--serif)}
+</style>
+<style>
+/* Compromiso */
+.pledge{margin-top:30px}
+.pledge h3{font:italic 600 26px/1.2 var(--serif);color:var(--ink);margin:0 0 10px}
+.pledge label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.pledge textarea{display:block;width:100%;min-height:132px;resize:vertical;padding:6px 14px;border:1px solid rgba(79,24,40,.25);border-radius:2px;font:500 22px/34px var(--serif);color:var(--ink);background:#FFFDF8 repeating-linear-gradient(transparent 0 33px,rgba(79,24,40,.13) 33px 34px);background-attachment:local}
+.pledge textarea::placeholder{color:#9B8C84;font-style:italic}
+.pledge textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.count{display:block;text-align:right;font-size:13px;color:var(--soft);margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border:1px solid var(--gold);border-radius:2px;background:var(--bur);color:var(--cream);font:500 14px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;box-shadow:0 0 0 3px var(--bur),0 0 0 4px rgba(201,169,97,.6),0 12px 24px -12px rgba(78,21,32,.7);transition:background .25s,transform .2s}
+.btn:hover{background:var(--bur-d)}.btn:active{transform:translateY(1px)}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:18px}
+.link{min-height:44px;padding:8px 0;border:0;background:none;font-size:15px;color:var(--bur);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(79,24,40,.4)}
+.priv{font-size:13.5px;color:var(--soft);margin:12px 0 0}
+.msg{font-size:15px;color:var(--bur);margin:10px 0 0;min-height:1.2em}
+.preview{margin-top:16px;display:none}
+.preview.on{display:block}
+.preview img{display:block;width:min(100%,280px);border-radius:2px;box-shadow:0 14px 30px -14px rgba(70,30,20,.55)}
+.preview small{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
+</style>
+<style>
+/* Caja de regalo */
+.gift{margin:44px auto 10px;text-align:center;max-width:520px}
+.gift svg{width:150px;height:150px;display:block;margin:0 auto;overflow:visible}
+.gift .rays{display:none}
+.gift .wob{transform-origin:100px 185px;animation:wob 3.2s ease-in-out infinite}
+@keyframes wob{0%,72%,100%{transform:none}78%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.gift p{margin:12px 0 18px;font:italic 500 clamp(26px,4.4vw,32px)/1.2 var(--serif);color:var(--ink)}
+.back{display:block;margin:18px auto 0}
+</style>
+<style>
+/* Pantalla final */
+.finale{max-width:680px;margin:0 auto;padding:70px 22px 60px;text-align:center}
+.finale .box{width:min(56vw,220px);height:auto;display:block;margin:0 auto 6px;overflow:visible}
+.box .lid{transition:transform 1s cubic-bezier(.3,1.3,.4,1),opacity 1s}
+.box .rays{opacity:0;transform-origin:100px 96px;transform:scale(.4);transition:opacity .9s .15s,transform 1.2s .15s}
+.box.open .lid{transform:translate(18px,-70px) rotate(16deg)}
+.box.open .rays{opacity:1;transform:scale(1)}
+.fmsg{text-align:left;background:var(--paper);padding:clamp(26px,5vw,46px) clamp(20px,5vw,48px);border-radius:3px;box-shadow:0 24px 50px -22px rgba(70,30,20,.45);position:relative}
+.fmsg::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,169,97,.5);pointer-events:none}
+.fmsg h2{font-size:clamp(34px,6vw,46px);color:var(--bur);margin:0 0 16px;text-align:center}
+.fmsg p{margin:0 0 1em}
+.fmsg .big{font:italic 600 clamp(28px,5vw,36px)/1.15 var(--serif);color:var(--bur);text-align:center;margin:1.1em 0}
+.fmsg .why{font:italic 500 23px/1.3 var(--serif);color:var(--ink)}
+.cta{display:flex;justify-content:center;margin:28px 0 30px}
+.cta .btn{font-size:13.5px;padding-inline:22px}
+.wish{border-top:1px solid rgba(201,169,97,.6);padding-top:24px}
+.sign{font:italic 600 34px/1.1 var(--serif);color:var(--bur);margin-top:6px}
+/* La invitación: el registro que lleva a la comunidad */
+.pase{position:relative;margin:30px -6px 34px;padding:30px clamp(18px,4vw,34px) 26px;background:#FFFDF8;border:1px solid rgba(201,169,97,.7);border-radius:3px;box-shadow:0 18px 40px -26px rgba(70,30,20,.55);text-align:center}
+.pase::before{content:"";position:absolute;left:50%;top:-11px;width:22px;height:22px;transform:translateX(-50%) rotate(45deg);background:var(--bur);box-shadow:0 0 0 3px #FFFDF8,0 0 0 4px rgba(201,169,97,.8)}
+.pase-k{margin:4px 0 6px!important;font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-t)}
+.pase-t{font-size:clamp(28px,5vw,36px);color:var(--bur);margin:0 0 8px}
+.pase-sub{margin:0 auto 20px!important;max-width:30em;font:italic 500 20px/1.35 var(--serif);color:var(--soft)}
+.alta{display:grid;gap:14px;text-align:left}
+.campo label{display:block;margin:0 0 5px;font:500 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.campo input{display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid rgba(79,24,40,.28);border-radius:2px;background:#fff;font:400 17px/1.3 var(--sans);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.campo input::placeholder{color:#A69890}
+.campo input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,97,.28)}
+.campo input[aria-invalid=true]{border-color:#A3303F;box-shadow:0 0 0 3px rgba(163,48,63,.14)}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.acepto{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--soft);cursor:pointer}
+.acepto input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--bur)}
+.acepto a{color:var(--bur)}
+.alta .btn{width:100%;margin-top:6px}
+.alta .msg{text-align:center;margin:0}
+.pase-ya{margin:16px 0 0!important;font-size:14.5px;color:var(--soft)}
+.pase-ya a{color:var(--bur);text-underline-offset:3px}
+</style>
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="fname" hidden>
+  <button class="close" id="closeBtn" type="button" aria-label="Volver a la botica"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6"/></svg>Volver a la botica</button>
+
+  <div id="view-formula">
+    <div class="grid">
+      <div class="hero" id="hero"><div class="holder" id="holder"></div></div>
+      <div>
+        <article class="formula reveal" id="formula" tabindex="-1">
+          <p class="fno" id="fno"></p>
+          <h2 class="fname" id="fname"></h2>
+          <p class="fcont" id="fcont"></p>
+          <div class="rule"></div>
+          <div class="fsec"><h3>Indicado para</h3><p id="find"></p></div>
+          <div class="fsec"><h3>Modo de empleo</h3><div id="fmodo"></div></div>
+          <div class="fsec side"><h3>Efectos secundarios</h3><p id="fefe"></p></div>
+          <div class="dose"><span>Para que haga efecto…</span><p id="fq"></p></div>
+
+          <form class="pledge" id="pledge" autocomplete="off">
+            <h3>Mi regalo empieza aquí…</h3>
+            <label for="compromiso">Opcional. Escríbelo solo para ti.</label>
+            <textarea id="compromiso" name="compromiso" maxlength="240" placeholder="Me comprometo a…"></textarea>
+            <span class="count" id="count">0 / 240</span>
+            <div class="row">
+              <button class="btn" id="saveBtn" type="submit">Guardar mi compromiso</button>
+              <button class="link" id="skipBtn" type="button">Seguir sin escribir</button>
+            </div>
+            <p class="priv">Lo que escribas se queda en tu dispositivo: la tarjeta se crea aquí mismo y no se envía a ningún servidor.</p>
+            <p class="msg" id="saveMsg" role="status" aria-live="polite"></p>
+            <div class="preview" id="preview"><img id="previewImg" alt="Tu tarjeta de compromiso"><small>En el móvil también puedes mantener pulsada la imagen para guardarla.</small></div>
+          </form>
+        </article>
+
+        <div class="gift reveal" id="gift">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><g class="wob" id="giftSmall"></g></svg>
+          <p>Creo que me he dejado un regalo…</p>
+          <button class="btn" id="openGift" type="button">Abrir</button>
+          <button class="link back" id="backBtn" type="button">Volver a la botica y elegir otro frasco</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-finale" hidden>
+    <div class="finale">
+      <svg class="box" id="bigBox" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <div class="fmsg reveal" id="fmsg" tabindex="-1">
+        <h2 id="finaleH">Este regalo es de mi parte.</h2>
+        <p>Hay una pequeña condición para que el regalo que has elegido funcione.</p>
+        <p class="big">Tienes que estrenarlo.</p>
+        <p>Y se me ocurre que podríamos hacerlo juntos.</p>
+        <p>He creado una comunidad gratuita en la que compartiremos reflexiones y ejercicios para conocernos mejor, tomar decisiones y llevarlas a la práctica, tanto en nuestra vida personal como profesional.</p>
+        <p>Además, dentro encontrarás las seis fórmulas de esta pequeña botica y un cuaderno para empezar a utilizarlas.</p>
+        <p class="why">Porque, pensándolo bien, ¿por qué ibas a tener que elegir solo una?</p>
+        <div class="pase" id="pase">
+          <p class="pase-k">Tu invitación</p>
+          <h3 class="pase-t">Entra en la comunidad gratuita</h3>
+          <p class="pase-sub">Dentro te espera el cuaderno con las seis fórmulas. Entras al momento, sin contraseña.</p>
+          <form class="alta" id="alta" novalidate>
+            <div class="campo"><label for="a-nombre">Nombre</label><input id="a-nombre" name="nombre" autocomplete="given-name" maxlength="60" required placeholder="Cómo te llamas"></div>
+            <div class="campo"><label for="a-email">Correo</label><input id="a-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required placeholder="tu@correo.com"></div>
+            <div class="campo"><label for="a-tel">Teléfono</label><input id="a-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="+34 600 000 000"></div>
+            <div class="trampa" aria-hidden="true"><label for="a-web">No rellenar</label><input id="a-web" name="web" tabindex="-1" autocomplete="off"></div>
+            <label class="acepto"><input id="a-ok" name="privacidad" type="checkbox" required><span>Acepto que Elena Fontecha trate mis datos para darme acceso a su comunidad gratuita y escribirme sobre ella, según su <a href="/legales/politica-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+            <button class="btn" id="altaBtn" type="submit">Quiero unirme a la comunidad gratuita</button>
+            <p class="msg" id="altaMsg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="pase-ya">¿Ya estás en la comunidad? <a id="yaDentro" href="https://formacion.elenafontecha.app/guia/botica-de-navidad">Entra con tu cuenta</a></p>
+        </div>
+        <div class="wish">
+          <p>Esta Navidad te deseo muchas cosas bonitas.</p>
+          <p>Pero, sobre todo, que entre todas las personas a las que quieres hacer felices, te acuerdes de incluirte.</p>
+          <p>Feliz Navidad.</p>
+          <p style="margin:0">Un abrazo,</p>
+          <p class="sign">Elena Fontecha</p>
+        </div>
+      </div>
+      <button class="link back" id="againBtn" type="button">Volver a la botica y abrir otro frasco</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70"></canvas>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN · lo único que hay que tocar para publicar
+   ============================================================ */
+const CONFIG = {
+  // La comunidad gratuita (la formación de Elena) y la lección de la Botica
+  academiaUrl: "https://formacion.elenafontecha.app",
+  leccion: "botica-de-navidad",
+  // Donde se guarda el registro: el CRM de Elena en HELM
+  formularios: "https://helm.s4sf.net/api/formularios",
+  // Texto del pie de la tarjeta descargable
+  cardFooter: "Los regalos también hay que estrenarlos.",
+  cardSignature: "Elena Fontecha · Navidad 2026"
+};
+
+/* ============================================================
+   CONTENIDO DE LOS SEIS FRASCOS (textos editables)
+   ============================================================ */
+const JARS = [
+  { id:"tiempo", name:"Tiempo", fx:"dust", cord:"#4F1828",
+    contenido:"Una hora exclusivamente para ti.",
+    indicado:"Personas que siempre encuentran tiempo para todo el mundo menos para sí mismas.",
+    modo:["Abre tu agenda y reserva una hora de la próxima semana. Protégela con la misma seriedad con la que protegerías una reunión importante."],
+    efectos:"Puede que descubras que el mundo sigue funcionando aunque tú pares un rato.",
+    pregunta:"¿Qué vas a dejar de hacer para recuperar ese tiempo?" },
+  { id:"valentia", name:"Valentía", fx:"ember", cord:"#C9A961",
+    contenido:"Una dosis de atrevimiento.",
+    indicado:"Personas que llevan semanas ensayando conversaciones que duran diez minutos.",
+    modo:["Piensa en esa conversación que llevas tiempo aplazando y ponle fecha. Aunque todavía no sepas exactamente qué vas a decir."],
+    efectos:"Es posible que la conversación real resulte bastante más sencilla que las veinte que ya has tenido en tu cabeza.",
+    pregunta:"¿Con quién vas a hablar y cuándo?" },
+  { id:"calma", name:"Calma", fx:"snow", cord:"#4F1828",
+    contenido:"Una pequeña tregua mental.",
+    indicado:"Personas capaces de resolver problemas que todavía no han ocurrido, incluso de madrugada.",
+    modo:["Escribe tres cosas que te preocupan. Identifica qué puedes hacer respecto a cada una de ellas y qué queda fuera de tu alcance."],
+    efectos:"Podrías empezar a dormir mejor y a tener menos reuniones contigo mismo a las tres de la mañana.",
+    pregunta:"¿Qué preocupación vas a dejar de alimentar y qué vas a hacer con aquello que sí depende de ti?" },
+  { id:"libertad", name:"Libertad", fx:"feather", cord:"#C9A961",
+    contenido:"Una dosis de permiso para elegir.",
+    indicado:"Personas que dicen «sí, claro» mientras están pensando «ni de broma».",
+    modo:["Identifica algo que sigues haciendo por compromiso, por costumbre o por miedo a lo que puedan pensar los demás."],
+    efectos:"Algunas personas podrían sorprenderse. Tú también.",
+    pregunta:"¿A qué vas a decir que no la próxima vez que te lo pidan?" },
+  { id:"ilusion", name:"Ilusión", fx:"star", cord:"#4F1828",
+    contenido:"Una buena ración de ganas.",
+    indicado:"Personas que han llenado tanto su vida de obligaciones que ya casi no recuerdan qué hacían por puro placer.",
+    modo:["Recupera algo que disfrutabas haciendo y que fuiste abandonando porque siempre había algo más importante.","Busca las entradas, haz la llamada, recupera los pinceles, desempolva la bicicleta…"],
+    efectos:"Podrías volver a mirar el calendario con impaciencia por otro motivo que no sea la llegada de las vacaciones.",
+    pregunta:"¿Qué vas a volver a hacer y qué puedes hacer hoy para que ocurra?" },
+  { id:"confianza", name:"Confianza", fx:"seed", cord:"#C9A961",
+    contenido:"Una dosis de confianza en tus propios recursos.",
+    indicado:"Personas que, después de haber superado unas cuantas cosas en la vida, siguen esperando a sentirse suficientemente preparadas.",
+    modo:["Piensa en algo que llevas tiempo queriendo hacer. Recuerda tres situaciones en las que tampoco sabías muy bien cómo ibas a salir adelante y, sin embargo, lo hiciste."],
+    efectos:"Podrías empezar a darte el mismo crédito que das a los demás.",
+    pregunta:"¿Qué primer paso vas a dar sin esperar a tener todas las garantías?" }
+];
+</script>
+
+<script>
+{
+/* ============================================================
+   ILUSTRACIÓN DE LOS FRASCOS (SVG generado)
+   ============================================================ */
+const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const f1 = n => Math.round(n * 10) / 10;
+
+// Forma de cada frasco: cuerpo, borde, corcho, etiqueta y caja aproximada
+const SHAPES = {
+  tiempo:{ body:"M82,72 L118,72 L118,106 C118,120 148,120 148,140 L148,268 Q148,280 136,280 L64,280 Q52,280 52,268 L52,140 C52,120 82,120 82,106 Z",
+    rim:[78,122,64], cork:[83,117,32,82], label:[58,166,84,52], box:[52,148,72,280], neckY:92 },
+  valentia:{ body:"M84,72 L116,72 L116,136 A72,72 0 1 1 84,136 Z",
+    rim:[80,120,64], cork:[86,114,34,82], label:[56,216,88,42], box:[28,172,72,278], neckY:104 },
+  calma:{ body:"M62,122 L138,122 L138,134 C138,142 166,142 166,158 L166,266 Q166,280 152,280 L48,280 Q34,280 34,266 L34,158 C34,142 62,142 62,134 Z",
+    rim:[58,142,114], cork:[64,136,88,128], label:[50,196,100,46], box:[34,166,122,280], neckY:130 },
+  libertad:{ body:"M74,62 L126,62 L126,74 C126,84 150,82 150,96 L150,270 Q150,280 140,280 L60,280 Q50,280 50,270 L50,96 C50,82 74,84 74,74 Z",
+    rim:[70,130,54], cork:[76,124,28,70], label:[56,194,88,46], box:[50,150,62,280], neckY:70 },
+  ilusion:{ body:"M86,70 L114,70 L114,118 C114,140 160,160 160,215 C160,255 135,280 100,280 C65,280 40,255 40,215 C40,160 86,140 86,118 Z",
+    rim:[82,118,62], cork:[88,112,34,78], label:[52,214,96,42], box:[40,160,70,280], neckY:96 },
+  confianza:{ body:"M70,150 L130,150 L130,162 L160,176 L162,268 Q162,280 150,280 L50,280 Q38,280 38,268 L40,176 L70,162 Z",
+    rim:[66,134,143], cork:[72,128,118,158], label:[48,180,104,38], box:[38,162,150,280], neckY:156 }
+};
+
+// Contenido visual de cada frasco (clase "live" = se anima)
+function contents(id, u){
+  const r = rng(id.length * 977 + 13); let s = "";
+  if(id==="tiempo"){
+    s += `<rect x="40" y="120" width="120" height="170" fill="#F3D98E" opacity=".18"/>`;
+    s += `<path d="M52,252 C75,238 125,236 148,250 L148,282 L52,282Z" fill="#D9B565"/><path d="M52,256 C78,244 122,242 148,254" stroke="#F1DCA0" stroke-width="2" fill="none"/>`;
+    s += `<g class="live">`;
+    for(let i=0;i<34;i++){const x=f1(58+r()*84),y=f1(124+r()*124),rr=f1(.8+r()*1.9),d=f1(3+r()*4);
+      s+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${r()<.5?'#E9CC7E':'#FFF1C6'}" style="--d:${d}s;animation:drift ${d}s ${f1(-r()*5)}s ease-in-out infinite alternate"/>`}
+    [[80,138,1],[120,150,-1],[98,236,1]].forEach(([x,y,k],i)=>{
+      s+=`<g style="--d:5s;transform-origin:${x}px ${y}px;animation:spin ${5+i}s ease-in-out infinite alternate"><g transform="translate(${x} ${y}) rotate(${k*14})"><path d="M-6,-9H6M-6,9H6" stroke="#8A6A2A" stroke-width="1.6"/><path d="M-5,-8 L5,-8 L0,0 L5,8 L-5,8 L0,0Z" fill="#F7E7B8" stroke="#A8873F" stroke-width=".8"/><path d="M-2.5,5.5 L2.5,5.5 L0,1.5Z" fill="#C9A961"/></g></g>`});
+    s += `</g>`;
+  }
+  if(id==="valentia"){
+    s += `<circle cx="100" cy="184" r="70" fill="url(#g-warm)"/>`;
+    s += `<g class="live"><g style="--d:1.6s;transform-origin:100px 214px;animation:flick 1.6s ease-in-out infinite">
+      <path d="M100,132 C114,156 126,170 121,192 C117,208 108,215 100,215 C92,215 83,208 79,192 C74,172 90,160 100,132Z" fill="#C2412A" opacity=".85"/>
+      <path d="M100,150 C110,166 118,177 114,195 C111,206 106,211 100,211 C94,211 88,206 86,195 C83,180 93,168 100,150Z" fill="#EE8A35"/>
+      <path d="M100,170 C106,180 110,188 108,198 C106,205 103,208 100,208 C97,208 94,205 92,198 C90,189 95,181 100,170Z" fill="#FFD27A"/>
+      <ellipse cx="100" cy="201" rx="4.5" ry="6" fill="#FFF6DA"/></g>`;
+    for(let i=0;i<9;i++){const x=f1(82+r()*36),y=f1(150+r()*50),d=f1(2+r()*2);s+=`<circle cx="${x}" cy="${y}" r="${f1(.8+r()*1.3)}" fill="#FFC46B" style="--d:${d}s;animation:rise ${d}s ${f1(-r()*3)}s linear infinite"/>`}
+    s += `</g>`;
+  }
+  if(id==="calma"){
+    s += `<path d="M30,166 C58,158 80,172 104,165 C128,158 148,170 170,163 L170,290 L30,290Z" fill="#BFD7E6" opacity=".55"/>`;
+    s += `<path d="M30,166 C58,158 80,172 104,165 C128,158 148,170 170,163" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" fill="none"/>`;
+    s += `<g class="live">`;
+    [[60,184,7],[96,178,5],[138,188,8],[70,258,6],[120,262,7.5],[148,244,4.5],[50,232,4],[100,272,4]].forEach(([x,y,k],i)=>{
+      let a=""; for(let j=0;j<3;j++){a+=`<path d="M0,${-k}V${k}M${-k*.3},${-k*.75}L0,${-k*.5}L${k*.3},${-k*.75}M${-k*.3},${k*.75}L0,${k*.5}L${k*.3},${k*.75}" transform="rotate(${j*60})"/>`}
+      s+=`<g style="--d:${6+i%3}s;transform-origin:${x}px ${y}px;animation:float ${6+i%3}s ${-i}s ease-in-out infinite alternate"><g transform="translate(${x} ${y})" stroke="#fff" stroke-width="${k>6?1.3:1}" stroke-linecap="round" fill="none">${a}</g></g>`});
+    s += `</g>`;
+  }
+  if(id==="libertad"){
+    s += `<rect x="40" y="60" width="120" height="230" fill="#DCE6EA" opacity=".35"/>`;
+    s += `<g class="live">`;
+    [[80,118,-24,1],[120,160,28,.85],[86,258,64,.8],[128,250,-36,.7],[104,132,8,.6]].forEach(([x,y,a,k],i)=>{
+      s+=`<g style="--d:${5+i}s;transform-origin:${x}px ${y}px;animation:sway ${5+i}s ${-i*1.3}s ease-in-out infinite alternate"><g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">
+        <path d="M0,-26 C10,-18 11,6 2,22 L0,26 L-2,22 C-11,6 -10,-18 0,-26Z" fill="#fff" stroke="#BDB2A6" stroke-width=".9"/>
+        <path d="M0,-24 L0,30" stroke="#A89C8E" stroke-width="1"/>
+        <path d="M0,-12 L6,-16M0,-4 L7,-8M0,4 L7,0M0,-8 L-6,-12M0,0 L-7,-4M0,8 L-6,4" stroke="#CFC5B9" stroke-width=".7"/></g></g>`});
+    s += `</g>`;
+  }
+  if(id==="ilusion"){
+    s += `<path d="M86,118 C86,140 40,160 40,215 C40,255 65,280 100,280 C135,280 160,255 160,215 C160,160 114,140 114,118Z" fill="#F5B65E" opacity=".14"/>`;
+    s += `<g class="live">`;
+    const cols=["#FFD27A","#F6A65A","#FFF0C2","#E98C6B","#F9C76A"];
+    for(let i=0;i<28;i++){const x=f1(50+r()*100),y=f1(140+r()*134),c=cols[i%5],d=f1(1.8+r()*2.4);
+      s+=`<g style="--d:${d}s;animation:blink ${d}s ${f1(-r()*3)}s ease-in-out infinite"><circle cx="${x}" cy="${y}" r="9" fill="url(#g-halo)"/><circle cx="${x}" cy="${y}" r="2.8" fill="${c}"/></g>`}
+    [[74,170,5],[124,184,6.5],[96,152,4],[136,240,4.5],[64,236,4]].forEach(([x,y,k],i)=>{
+      s+=`<path d="${star(x,y,k)}" fill="#F2CF7B" stroke="#FFF2C8" stroke-width=".5" style="--d:${3+i}s;transform-origin:${x}px ${y}px;animation:twinkle ${3+i}s ${-i}s ease-in-out infinite"/>`});
+    s += `</g>`;
+  }
+  if(id==="confianza"){
+    s += `<path d="M38,252 C62,238 140,236 162,250 L162,284 L38,284Z" fill="#C9A961"/>`;
+    for(let i=0;i<46;i++){const x=f1(44+r()*112),y=f1(250+r()*30);s+=`<ellipse cx="${x}" cy="${y}" rx="3.4" ry="2.1" transform="rotate(${Math.round(r()*180)} ${x} ${y})" fill="${r()<.5?'#E3C27A':'#B08B45'}" stroke="#8A6A2A" stroke-width=".35"/>`}
+    s += `<g class="live"><g style="--d:4s;transform-origin:112px 250px;animation:grow 4s ease-in-out infinite alternate">
+      <path d="M112,250 C111,240 114,232 112,222" stroke="#5E8A4E" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M112,230 C104,222 96,224 94,228 C100,232 106,233 112,230Z" fill="#7BA866"/>
+      <path d="M112,224 C118,215 127,216 129,220 C124,225 118,226 112,224Z" fill="#8FBE74"/>
+      <ellipse cx="112" cy="251" rx="4" ry="2.6" fill="#D9B565" stroke="#8A6A2A" stroke-width=".4"/></g>
+      <g style="--d:5s;transform-origin:78px 254px;animation:grow 5s 1s ease-in-out infinite alternate">
+      <path d="M78,254 C77,248 79,244 78,240" stroke="#5E8A4E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M78,242 C83,236 88,237 89,240 C85,243 82,243 78,242Z" fill="#8FBE74"/></g>`;
+    for(let i=0;i<6;i++){const x=f1(50+r()*100),y=f1(222+r()*22);s+=`<circle cx="${x}" cy="${y}" r="1.2" fill="#FFF1C6" style="--d:3s;animation:blink 3s ${f1(-r()*3)}s infinite"/>`}
+    s += `</g>`;
+  }
+  return s;
+}
+function star(x,y,k){let p="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?k*.45:k;p+=(i?"L":"M")+f1(x+Math.cos(a)*rr)+","+f1(y+Math.sin(a)*rr)}return p+"Z"}
+
+// Papel con borde ligeramente irregular
+function paper(x,y,w,h,seed){const r=rng(seed);const j=()=>f1((r()-.5)*1.6);let p=`M${x+j()},${y+j()}`;
+  for(let i=1;i<=8;i++)p+=`L${f1(x+w*i/8)+j()},${f1(y+j())}`;for(let i=1;i<=4;i++)p+=`L${f1(x+w+j())},${f1(y+h*i/4)+j()}`;
+  for(let i=7;i>=0;i--)p+=`L${f1(x+w*i/8)+j()},${f1(y+h+j())}`;for(let i=3;i>=1;i--)p+=`L${f1(x+j())},${f1(y+h*i/4)+j()}`;return p+"Z"}
+
+// Genera el SVG completo de un frasco
+window.jarSVG = function(j, idx, opts={}){
+  const S = SHAPES[j.id], u = (opts.uid||"j")+j.id, [l,rr,t,b] = S.box, w = rr-l;
+  const [cx1,cx2,cy1,cy2] = S.cork, [rx1,rx2,ry] = S.rim, [lx,ly,lw,lh] = S.label, ny = S.neckY;
+  const cr = rng(idx*31+7); let dots=""; for(let i=0;i<16;i++)dots+=`<circle cx="${f1(cx1+3+cr()*(cx2-cx1-6))}" cy="${f1(cy1+4+cr()*(cy2-cy1-8))}" r="${f1(.5+cr()*.9)}" fill="#6E4A2C" opacity=".55"/>`;
+  const nl = (()=>{const m=S.body.match(/M(\d+),\d+ L(\d+)/);return [+m[1],+m[2]]})();
+  const fs = Math.min(27, (lw-16)/(j.name.length*.47));
+  const name = opts.label===false ? "" : `
+    <g class="label"><path d="${paper(lx,ly,lw,lh,idx*13+5)}" fill="url(#g-paper)" stroke="#BFAE92" stroke-width=".6"/>
+    <rect x="${lx+3.5}" y="${ly+3.5}" width="${lw-7}" height="${lh-7}" fill="none" stroke="#4F1828" stroke-opacity=".45" stroke-width=".7"/>
+    <text x="${lx+lw/2}" y="${ly+12.5}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="500" font-size="8.5" fill="#8A6A2A">Nº ${idx+1}</text>
+    <text x="${lx+lw/2}" y="${f1(ly+lh-9.5)}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="${f1(fs)}" fill="#4F1828">${j.name}</text>
+    <g class="seal"><circle cx="${lx+lw-2}" cy="${ly+2}" r="7" fill="#4F1828" stroke="#C9A961" stroke-width="1"/><path d="M${lx+lw-5},${ly+2} l2.2,2.3 l4,-4.6" stroke="#F2EEE9" stroke-width="1.3" fill="none"/></g></g>`;
+  const defs = opts.standalone ? document.querySelector("svg defs").outerHTML : "";
+  return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" ${opts.standalone?'width="400" height="600"':''} aria-hidden="true" focusable="false">${defs}
+  <defs><clipPath id="${u}-c"><path d="${S.body}"/></clipPath></defs>
+  <ellipse cx="100" cy="283" rx="${w/2+14}" ry="9" fill="url(#g-shadow)"/>
+  <g class="cork-g"><path d="M${cx1},${cy1+4} Q${cx1},${cy1} ${cx1+4},${cy1} L${cx2-4},${cy1} Q${cx2},${cy1} ${cx2},${cy1+4} L${cx2-2},${cy2} L${cx1+2},${cy2} Z" fill="url(#g-cork)"/>
+    <ellipse cx="${(cx1+cx2)/2}" cy="${cy1+1.5}" rx="${(cx2-cx1)/2-2}" ry="2.6" fill="#D9B184"/>${dots}</g>
+  <g clip-path="url(#${u}-c)">${contents(j.id,u)}</g>
+  <path d="${S.body}" fill="url(#g-glass)"/>
+  <g clip-path="url(#${u}-c)">
+    <rect x="${l+7}" y="${t}" width="${Math.max(6,w*.07)}" height="${b-t}" fill="url(#g-hl)" opacity=".8"/>
+    <rect x="${l+7+Math.max(6,w*.07)+4}" y="${t+10}" width="2" height="${b-t-30}" fill="url(#g-hl)" opacity=".5"/>
+    <rect x="${rr-12}" y="${t+14}" width="3.5" height="${b-t-40}" fill="url(#g-hl)" opacity=".55"/>
+    <ellipse cx="100" cy="${b-5}" rx="${w/2-6}" ry="5" fill="#fff" opacity=".28"/>
+    <path d="${S.body}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+  </g>
+  <path d="${S.body}" fill="none" stroke="#6E5A4A" stroke-opacity=".45" stroke-width="1.1"/>
+  <rect x="${rx1}" y="${ry}" width="${rx2-rx1}" height="9" rx="4" fill="#fff" fill-opacity=".45" stroke="#6E5A4A" stroke-opacity=".45" stroke-width="1"/>
+  <path d="M${rx1+4},${ry+2.5}H${rx2-10}" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+  <g stroke="${j.cord}" stroke-linecap="round" fill="none">
+    <path d="M${nl[0]-1},${ny-3} Q100,${ny+1} ${nl[1]+1},${ny-3}" stroke-width="2.2"/>
+    <path d="M${nl[0]-1},${ny+1} Q100,${ny+5} ${nl[1]+1},${ny+1}" stroke-width="2.2"/>
+    <path d="M${nl[1]-2},${ny} c6,-7 13,-4 10,1 c-3,4 -9,2 -10,-1 M${nl[1]-2},${ny} c4,6 1,14 4,22 M${nl[1]-2},${ny} c8,6 10,12 9,19" stroke-width="1.6"/>
+  </g>
+  ${name}
+  </svg>`;
+};
+
+// Pinta los frascos en la balda
+const shelves = document.getElementById("shelves");
+shelves.innerHTML = JARS.map((j,i)=>`<li><button class="jar" type="button" data-i="${i}" aria-label="Destapar el frasco ${j.name}"><span class="hint" aria-hidden="true">Destápame</span>${jarSVG(j,i)}</button></li>`).join("");
+if(matchMedia("(hover:hover)").matches) document.getElementById("tapHint").textContent = "Elige un frasco y destápalo.";
+
+/* ---------- Ramas de abeto, luces y guirnalda ---------- */
+function branchSVG(seed){
+  const r=rng(seed); let s="";
+  const limb=(x0,y0,x1,y1,len,sc)=>{let o=`<path d="M${x0},${y0} Q${(x0+x1)/2},${(y0+y1)/2+10} ${x1},${y1}" stroke="#4A3527" stroke-width="${2.4*sc}" fill="none"/>`;
+    const n=Math.round(len/5);for(let i=0;i<n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(t*Math.PI)*10,L=(14+r()*6)*sc*(1-t*.55);
+      const ang=Math.atan2(y1-y0,x1-x0);const g=["#2F4A3A","#3B5C47","#264034","#4A6B52"][Math.floor(r()*4)];
+      for(const k of[-1,1]){const a=ang+k*(.9+r()*.25);o+=`<path d="M${f1(x)},${f1(y)} l${f1(Math.cos(a)*L)},${f1(Math.sin(a)*L)}" stroke="${g}" stroke-width="${f1(2.1*sc)}" stroke-linecap="round"/>`}}return o};
+  s+=limb(-10,20,330,150,340,1)+limb(90,60,190,10,110,.75)+limb(170,92,300,220,140,.8)+limb(40,36,120,120,110,.7)+limb(240,122,400,120,160,.7);
+  s+=`<path d="M286,168 V198" stroke="#C9A961" stroke-width="1"/><circle cx="286" cy="214" r="16" fill="url(#g-gold)"/><circle cx="280" cy="208" r="4" fill="#fff" opacity=".6"/><rect x="281" y="194" width="10" height="6" rx="1.5" fill="#A8873F"/>`;
+  [[210,150],[216,158],[204,158],[150,118],[156,126]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#8E2433"/><circle cx="${x-1.3}" cy="${y-1.3}" r="1.2" fill="#fff" opacity=".5"/>`);
+  return s;
+}
+document.getElementById("branchL").innerHTML=branchSVG(11);
+document.getElementById("branchR").innerHTML=branchSVG(29);
+document.getElementById("bokeh").innerHTML=[[8,62,60],[18,30,26],[30,70,40],[70,64,48],[84,40,30],[92,72,56],[50,18,22],[62,80,34],[40,46,18],[76,20,24]]
+  .map(([x,y,s],i)=>`<i style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${-i*.7}s"></i>`).join("");
+{ let g=`<path d="M0,6 Q150,40 300,10 T600,10 T900,10 T1200,6" stroke="#5A4636" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/>`;
+  for(let i=0;i<24;i++){const x=25+i*48.5,y=i%2?24:17+Math.sin(i)*5;g+=`<g class="b" style="animation-delay:${-i*.37}s"><circle cx="${x}" cy="${y}" r="10" fill="url(#g-halo)"/><circle cx="${x}" cy="${y}" r="3" fill="${i%3?'#FFE1A0':'#FFC879'}"/></g>`}
+  document.getElementById("garland").innerHTML=g; }
+
+/* ---------- Caja de regalo ---------- */
+function giftSVG(){return `
+  <g class="rays"><circle cx="100" cy="96" r="90" fill="url(#g-warm)"/>${Array.from({length:12},(_,i)=>`<path d="M100,96 L${f1(100+Math.cos(i*Math.PI/6)*120)},${f1(96+Math.sin(i*Math.PI/6)*120)}" stroke="#E9CC7E" stroke-width="2" opacity=".55"/>`).join("")}</g>
+  <ellipse cx="100" cy="188" rx="72" ry="8" fill="url(#g-shadow)"/>
+  <rect x="40" y="98" width="120" height="86" rx="3" fill="url(#g-box)"/>
+  <rect x="91" y="98" width="18" height="86" fill="url(#g-gold)"/>
+  <rect x="40" y="98" width="120" height="6" fill="#000" opacity=".15"/>
+  <g class="lid"><rect x="32" y="76" width="136" height="26" rx="3" fill="url(#g-box)"/><rect x="32" y="76" width="136" height="5" rx="2" fill="#fff" opacity=".12"/>
+    <rect x="90" y="76" width="20" height="26" fill="url(#g-gold)"/>
+    <path d="M100,76 C86,52 58,52 64,68 C68,78 88,78 100,76Z" fill="url(#g-gold)" stroke="#9C7A36" stroke-width="1"/>
+    <path d="M100,76 C114,52 142,52 136,68 C132,78 112,78 100,76Z" fill="url(#g-gold)" stroke="#9C7A36" stroke-width="1"/>
+    <path d="M98,78 C92,90 86,96 80,102 M102,78 C108,90 114,96 120,102" stroke="#C9A961" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="100" cy="76" rx="8" ry="6" fill="#B8954A" stroke="#9C7A36"/></g>`}
+document.getElementById("giftSmall").innerHTML=giftSVG();
+document.getElementById("bigBox").innerHTML=giftSVG();
+}
+</script>
+
+<style>
+/* Animaciones del contenido de los frascos */
+@keyframes drift{to{transform:translate(4px,-10px)}}
+@keyframes spin{to{transform:rotate(180deg) translateY(-6px)}}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.96,1.05) skewX(2deg)}50%{transform:scale(1.03,.95) skewX(-2deg)}75%{transform:scale(.98,1.04) skewX(1deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-50px);opacity:0}}
+@keyframes float{to{transform:translate(5px,-8px) rotate(40deg)}}
+@keyframes sway{to{transform:translate(8px,-12px) rotate(18deg)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes twinkle{50%{transform:scale(.55) rotate(20deg);opacity:.6}}
+@keyframes grow{from{transform:scale(.55)}to{transform:scale(1.06)}}
+</style>
+
+<script>
+{
+/* ============================================================
+   PARTÍCULAS (canvas ligero, sin librerías)
+   ============================================================ */
+const cv=document.getElementById("fx"),cx=cv.getContext("2d");let P=[],run=false,dpr=1;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+function size(){dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}
+size();addEventListener("resize",size);
+const PAL={dust:["#E9CC7E","#FFF1C6","#C9A961"],ember:["#FFC46B","#EE8A35","#C2412A","#FFE2A0"],snow:["#FFFFFF","#DCEAF3"],feather:["#FFFFFF","#F4EFE8"],star:["#FFD27A","#F6A65A","#FFF0C2","#F2CF7B"],seed:["#D9B565","#B08B45","#8FBE74"],gold:["#E9CC7E","#C9A961","#FFF1C6","#8E2433"]};
+window.burst=function(x,y,type,n=46){
+  if(reduce.matches)return;const pal=PAL[type]||PAL.gold;
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*(type==="gold"?3.2:1.6),sp=(type==="feather"||type==="snow"?1.4:2.6)+Math.random()*3.4;
+    P.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0,max:70+Math.random()*60,r:type==="feather"?7+Math.random()*6:1.4+Math.random()*2.8,c:pal[i%pal.length],t:type,rot:Math.random()*6,vr:(Math.random()-.5)*.12,ph:Math.random()*6})}
+  if(!run){run=true;requestAnimationFrame(tick)}
+};
+function shape(p){const c=cx;c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=p.c;c.strokeStyle=p.c;
+  if(p.t==="snow"){c.lineWidth=1;for(let k=0;k<3;k++){c.rotate(Math.PI/3);c.beginPath();c.moveTo(-p.r*1.6,0);c.lineTo(p.r*1.6,0);c.stroke()}}
+  else if(p.t==="feather"){c.beginPath();c.ellipse(0,0,p.r*.38,p.r,0,0,7);c.fill();c.strokeStyle="#D8CFC4";c.lineWidth=.8;c.beginPath();c.moveTo(0,-p.r);c.lineTo(0,p.r*1.3);c.stroke()}
+  else if(p.t==="star"&&p.r>2.6){c.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i,rr=i%2?p.r*.9:p.r*2.2;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.fill()}
+  else if(p.t==="seed"){c.beginPath();c.ellipse(0,0,p.r*1.3,p.r*.8,0,0,7);c.fill()}
+  else{c.shadowColor=p.c;c.shadowBlur=8;c.beginPath();c.arc(0,0,p.r,0,7);c.fill()}
+  c.restore()}
+function tick(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+  P=P.filter(p=>p.life<p.max);
+  for(const p of P){p.life++;const k=p.life/p.max;
+    if(p.t==="feather"||p.t==="snow"){p.vy+=.035;p.vx*=.985;p.vy*=.985;p.x+=Math.sin(p.life*.06+p.ph)*.9}
+    else if(p.t==="ember"){p.vy-=.02;p.vx*=.98}else{p.vy+=.05;p.vx*=.985}
+    p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;cx.globalAlpha=Math.max(0,1-k*k);shape(p)}
+  cx.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+}
+</script>
+
+<script>
+{
+/* ============================================================
+   INTERACCIÓN · abrir frasco, fórmula, compromiso, regalo
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const stage=$("stage"),holder=$("holder"),hero=$("hero"),formula=$("formula"),gift=$("gift");
+const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduce()?0:ms));
+let cur=-1,lastBtn=null,cardBlob=null,blobFor="",busy=false;const abiertos=new Set();
+
+function fill(j,i){
+  $("fno").textContent=`Fórmula magistral · Nº ${i+1}`;
+  $("fname").textContent=j.name;
+  $("fcont").textContent=j.contenido;
+  $("find").textContent=j.indicado;
+  $("fmodo").replaceChildren(...j.modo.map(t=>{const p=document.createElement("p");p.textContent=t;return p}));
+  $("fefe").textContent=j.efectos;
+  $("fq").textContent=j.pregunta;
+  $("compromiso").value="";upd();
+  $("saveMsg").textContent="";$("preview").classList.remove("on");cardBlob=null;
+}
+
+async function openJar(btn){
+  if(busy)return;busy=true;
+  const i=+btn.dataset.i,j=JARS[i];cur=i;lastBtn=btn;abiertos.add(j.name);
+  fill(j,i);
+  holder.innerHTML=jarSVG(j,i,{uid:"h"});
+  hero.classList.remove("uncorked");formula.classList.remove("in");gift.classList.remove("in");
+  $("view-formula").hidden=false;$("view-finale").hidden=true;
+  const src=btn.querySelector("svg").getBoundingClientRect();
+  stage.hidden=false;stage.scrollTop=0;document.body.classList.add("is-open");
+  btn.style.visibility="hidden";
+  // FLIP: el frasco viaja desde la balda hasta el centro
+  const dst=holder.getBoundingClientRect();
+  if(!reduce()){holder.style.transition="none";
+    holder.style.transform=`translate(${src.left-dst.left}px,${src.top-dst.top}px) scale(${src.width/dst.width})`;
+    holder.getBoundingClientRect();
+    holder.style.transition="transform .7s cubic-bezier(.2,.8,.2,1)";holder.style.transform="none";}
+  await wait(650);
+  hero.classList.add("uncorked");
+  await wait(260);
+  const ck=holder.querySelector(".cork-g").getBoundingClientRect();
+  burst(ck.left+ck.width/2,ck.top+ck.height,j.fx,52);
+  await wait(420);
+  formula.classList.add("in");
+  if(innerWidth<900&&!reduce()){await wait(250);formula.scrollIntoView({behavior:"smooth",block:"start"})}
+  formula.focus({preventScroll:true});
+  busy=false;
+}
+function closeStage(){
+  stage.hidden=true;document.body.classList.remove("is-open");
+  document.querySelectorAll(".jar").forEach(b=>b.style.visibility="");
+  if(cur>=0)document.querySelector(`.jar[data-i="${cur}"]`).classList.add("opened");
+  lastBtn?.focus();busy=false;
+}
+$("shelves").addEventListener("click",e=>{const b=e.target.closest(".jar");if(b)openJar(b)});
+$("closeBtn").onclick=closeStage;$("backBtn").onclick=closeStage;$("againBtn").onclick=closeStage;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!stage.hidden)closeStage();
+  if(e.key==="Tab"&&!stage.hidden){const f=[...stage.querySelectorAll("button,a,input,textarea,[tabindex='-1']")].filter(x=>x.offsetParent&&x.tabIndex>=0);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+// La caja aparece al terminar de leer la fórmula
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)gift.classList.add("in")}),{root:stage,threshold:.25});
+io.observe(gift);
+$("skipBtn").onclick=()=>{gift.classList.add("in");gift.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"});$("openGift").focus({preventScroll:true})};
+
+/* ---------- Compromiso: contador y tarjeta descargable ---------- */
+const ta=$("compromiso");
+function upd(){$("count").textContent=`${ta.value.length} / 240`;$("saveBtn").setAttribute("aria-disabled",ta.value.trim()?"false":"true")}
+let deb;ta.addEventListener("input",()=>{upd();cardBlob=null;clearTimeout(deb);deb=setTimeout(prep,500)});
+async function prep(){if(!ta.value.trim())return;const key=cur+"|"+ta.value;try{const b=await makeCard(JARS[cur],cur,ta.value.trim());if(key===cur+"|"+ta.value){cardBlob=b;blobFor=key}}catch(e){}}
+
+$("pledge").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=$("saveMsg");
+  if(!ta.value.trim()){msg.textContent="Escribe tu compromiso para poder guardarlo. O sigue sin escribir: el regalo es tuyo igual.";ta.focus();return}
+  msg.textContent="Preparando tu tarjeta…";
+  try{
+    const key=cur+"|"+ta.value;
+    const blob=(cardBlob&&blobFor===key)?cardBlob:await makeCard(JARS[cur],cur,ta.value.trim());
+    const url=URL.createObjectURL(blob);$("previewImg").src=url;$("preview").classList.add("on");
+    const r=await saveFile(blob,`Mi compromiso - ${JARS[cur].name}.png`);
+    msg.textContent={saved:"Tu tarjeta se ha guardado.",shared:"Listo. Ya la tienes donde la hayas guardado.",declined:"No se ha guardado. Puedes intentarlo de nuevo o mantener pulsada la imagen.",none:"Mantén pulsada (o clic derecho sobre) la imagen para guardarla."}[r];
+  }catch(err){msg.textContent="No se ha podido crear la imagen en este navegador. Prueba de nuevo.";}
+  gift.classList.add("in");
+});
+
+async function saveFile(blob,name){
+  // 2) Móvil: hoja de compartir nativa (Guardar imagen / Fotos)
+  const file=new File([blob],name,{type:"image/png"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});return "shared"}catch(e){if(e.name==="AbortError")return "declined"}}
+  // 3) Descarga directa
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return "saved"}catch(e){return "none"}
+}
+
+function wrap(c,text,maxW){const words=text.split(/\s+/),lines=[];let l="";for(const w of words){const t=l?l+" "+w:w;if(c.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
+function spaced(c,t,x,y,sp){const al=c.textAlign;c.textAlign="left";const w=[...t].reduce((s,ch)=>s+c.measureText(ch).width+sp,-sp);let px=x-w/2;for(const ch of t){c.fillText(ch,px,y);px+=c.measureText(ch).width+sp}c.textAlign=al}
+async function makeCard(j,i,text){
+  const W=1080,H=1350,SERIF='"Cormorant Garamond",Georgia,serif',SANS='Jost,"Segoe UI",sans-serif';
+  await Promise.all([`600 60px ${SERIF}`,`italic 500 40px ${SERIF}`,`500 40px ${SERIF}`,`400 20px Jost`,`500 20px Jost`].map(f=>document.fonts.load(f)));
+  const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  g.fillStyle="#F6F0E6";g.fillRect(0,0,W,H);
+  let rg=g.createRadialGradient(W/2,300,40,W/2,300,620);rg.addColorStop(0,"rgba(255,226,160,.55)");rg.addColorStop(1,"rgba(255,226,160,0)");g.fillStyle=rg;g.fillRect(0,0,W,H);
+  for(let k=0;k<5000;k++){g.fillStyle=`rgba(110,80,50,${Math.random()*.05})`;g.fillRect(Math.random()*W,Math.random()*H,1.6,1.6)}
+  g.strokeStyle="#4F1828";g.lineWidth=3;g.strokeRect(40,40,W-80,H-80);g.strokeStyle="#C9A961";g.lineWidth=1.5;g.strokeRect(54,54,W-108,H-108);
+  g.textAlign="center";g.textBaseline="alphabetic";
+  g.fillStyle="#4F1828";g.font=`600 34px ${SERIF}`;spaced(g,"LA BOTICA DE NAVIDAD",W/2,128,5);
+  const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(jarSVG(j,i,{uid:"c",label:false,standalone:true}));
+  try{await img.decode();g.drawImage(img,W/2-130,150,260,390)}catch(e){}
+  g.fillStyle="#8A6A2A";g.font=`italic 500 32px ${SERIF}`;g.fillText(`Fórmula magistral · Nº ${i+1}`,W/2,592);
+  g.fillStyle="#4F1828";g.font=`600 96px ${SERIF}`;g.fillText(j.name,W/2,680);
+  g.strokeStyle="#C9A961";g.lineWidth=1.5;g.beginPath();g.moveTo(W/2-160,712);g.lineTo(W/2-14,712);g.moveTo(W/2+14,712);g.lineTo(W/2+160,712);g.stroke();
+  g.fillStyle="#C9A961";g.beginPath();g.moveTo(W/2,704);g.lineTo(W/2+8,712);g.lineTo(W/2,720);g.lineTo(W/2-8,712);g.fill();
+  g.fillStyle="#2B2220";g.font=`italic 500 38px ${SERIF}`;let y=776;
+  for(const l of wrap(g,j.pregunta,820)){g.fillText(l,W/2,y);y+=46}
+  y+=34;g.fillStyle="#8A6A2A";g.font=`500 22px ${SANS}`;spaced(g,"MI COMPROMISO",W/2,y,4);y+=26;
+  let fs=50,lines;do{g.font=`500 ${fs}px ${SERIF}`;lines=wrap(g,text,820);fs-=2}while(lines.length*fs*1.25>1170-y&&fs>26);
+  const lh=(fs+2)*1.25;y+=lh;g.fillStyle="#4F1828";for(const l of lines){g.fillText(l,W/2,y);y+=lh}
+  g.fillStyle="#5E514C";g.font=`italic 500 30px ${SERIF}`;g.fillText(CONFIG.cardFooter,W/2,1228);
+  g.fillStyle="#4F1828";g.font=`400 22px ${SANS}`;g.fillText(CONFIG.cardSignature,W/2,1270);
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(),"image/png"));
+}
+
+/* ---------- Regalo final ---------- */
+$("openGift").onclick=async()=>{
+  $("view-formula").hidden=true;$("view-finale").hidden=false;stage.scrollTop=0;
+  const box=$("bigBox"),msg=$("fmsg");box.classList.remove("open");msg.classList.remove("in");
+  await wait(350);box.classList.add("open");
+  const r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.4,"gold",70);
+  await wait(650);msg.classList.add("in");msg.focus({preventScroll:true});
+};
+/* ---------- La invitación: registro y entrada a la comunidad ----------
+   Guarda a la persona en el CRM de Elena (formulario «botica», embudo
+   Leadmagnet) y la lleva a la formación gratuita, a la lección de la Botica,
+   con sus datos en el fragmento (#n=…&e=…&t=…&ok=1): allí la cuenta gratis se
+   abre sola. El fragmento no viaja a ningún servidor. Lo que escribió en su
+   compromiso no se manda nunca: solo qué frascos abrió. */
+const alta=$("alta"),altaMsg=$("altaMsg"),altaBtn=$("altaBtn");
+const RE_MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const utm=()=>{const q=new URLSearchParams(location.search),o={};for(const k of["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]){const v=q.get(k);if(v)o[k]=v.slice(0,120)}return o};
+const destino=(d)=>`${CONFIG.academiaUrl}/guia/${CONFIG.leccion}#${new URLSearchParams({n:d.nombre,e:d.email,t:d.telefono,ok:"1"})}`;
+alta.addEventListener("input",e=>{if(e.target.matches("input"))e.target.removeAttribute("aria-invalid")});
+alta.addEventListener("submit",async e=>{
+  e.preventDefault();if(altaBtn.disabled)return;
+  const f=alta.elements,d={nombre:f.nombre.value.trim(),email:f.email.value.trim().toLowerCase(),telefono:f.telefono.value.trim()};
+  const mal=[];if(!d.nombre)mal.push(f.nombre);if(!RE_MAIL.test(d.email))mal.push(f.email);if(d.telefono.replace(/\D/g,"").length<9)mal.push(f.telefono);
+  mal.forEach(x=>x.setAttribute("aria-invalid","true"));
+  if(mal.length){altaMsg.textContent=mal[0]===f.email?"Revisa el correo.":mal[0]===f.telefono?"Revisa el teléfono.":"Dinos cómo te llamas.";mal[0].focus();return}
+  if(!f.privacidad.checked){altaMsg.textContent="Para entrar, acepta la política de privacidad.";f.privacidad.focus();return}
+  altaBtn.disabled=true;altaBtn.textContent="Abriendo la puerta…";altaMsg.textContent="";
+  const frascos=[...abiertos],u=utm();
+  if(!f.web.value){
+    try{
+      await Promise.race([fetch(CONFIG.formularios,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},keepalive:true,body:JSON.stringify({
+        slug:"elenafontecha",form:"botica",nombre:d.nombre,email:d.email,telefono:d.telefono,origen:"Botica de Navidad",
+        respuestas:{frasco:frascos[frascos.length-1]||"",frascos:frascos.join(", ")},
+        meta:{origen:"Botica de Navidad (web de Elena)",url:location.href,referrer:document.referrer||"",
+          consentimiento:{aceptado:true,texto:"Acepto que Elena Fontecha trate mis datos para darme acceso a su comunidad gratuita y escribirme sobre ella, según su política de privacidad."},...u},...u})}),
+        new Promise(r=>setTimeout(r,6000))]);
+    }catch(err){/* La formación también apunta el alta en el CRM: no se pierde. */}
+  }
+  burst(innerWidth/2,altaBtn.getBoundingClientRect().top,"gold",40);
+  await wait(500);
+  location.href=destino(d);
+});
+}
+</script>
+</body>
+</html>
