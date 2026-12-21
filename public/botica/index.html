@@ -283,7 +283,7 @@ body.is-open{overflow:hidden}
 .cta .btn{font-size:13.5px;padding-inline:22px}
 .wish{border-top:1px solid rgba(201,169,97,.6);padding-top:24px}
 .sign{font:italic 600 34px/1.1 var(--serif);color:var(--bur);margin-top:6px}
-/* La invitación: el registro que lleva a los recursos gratuitos */
+/* La invitación: el registro que lleva a la comunidad */
 .pase{position:relative;margin:30px -6px 34px;padding:30px clamp(18px,4vw,34px) 26px;background:#FFFDF8;border:1px solid rgba(201,169,97,.7);border-radius:3px;box-shadow:0 18px 40px -26px rgba(70,30,20,.55);text-align:center}
 .pase::before{content:"";position:absolute;left:50%;top:-11px;width:22px;height:22px;transform:translateX(-50%) rotate(45deg);background:var(--bur);box-shadow:0 0 0 3px #FFFDF8,0 0 0 4px rgba(201,169,97,.8)}
 .pase-k{margin:4px 0 6px!important;font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-t)}
@@ -354,23 +354,23 @@ body.is-open{overflow:hidden}
         <p>Hay una pequeña condición para que el regalo que has elegido funcione.</p>
         <p class="big">Tienes que estrenarlo.</p>
         <p>Y se me ocurre que podríamos hacerlo juntos.</p>
-        <p>He creado unos recursos gratuitos en los que compartiremos reflexiones y ejercicios para conocernos mejor, tomar decisiones y llevarlas a la práctica, tanto en nuestra vida personal como profesional.</p>
+        <p>He creado una comunidad gratuita en la que compartiremos reflexiones y ejercicios para conocernos mejor, tomar decisiones y llevarlas a la práctica, tanto en nuestra vida personal como profesional.</p>
         <p>Además, dentro encontrarás las seis fórmulas de esta pequeña botica y un cuaderno para empezar a utilizarlas.</p>
         <p class="why">Porque, pensándolo bien, ¿por qué ibas a tener que elegir solo una?</p>
         <div class="pase" id="pase">
           <p class="pase-k">Tu invitación</p>
-          <h3 class="pase-t">Accede a los recursos gratuitos</h3>
+          <h3 class="pase-t">Entra en la comunidad gratuita</h3>
           <p class="pase-sub">Dentro te espera el cuaderno con las seis fórmulas. Entras al momento, sin contraseña.</p>
           <form class="alta" id="alta" novalidate>
             <div class="campo"><label for="a-nombre">Nombre</label><input id="a-nombre" name="nombre" autocomplete="given-name" maxlength="60" required placeholder="Cómo te llamas"></div>
             <div class="campo"><label for="a-email">Correo</label><input id="a-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required placeholder="tu@correo.com"></div>
             <div class="campo"><label for="a-tel">Teléfono</label><input id="a-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="+34 600 000 000"></div>
             <div class="trampa" aria-hidden="true"><label for="a-web">No rellenar</label><input id="a-web" name="web" tabindex="-1" autocomplete="off"></div>
-            <label class="acepto"><input id="a-ok" name="privacidad" type="checkbox" required><span>Acepto que Elena Fontecha trate mis datos para darme acceso a sus recursos gratuitos y escribirme sobre ellos, según su <a href="/legales/politica-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
-            <button class="btn" id="altaBtn" type="submit">Quiero los recursos gratuitos</button>
+            <label class="acepto"><input id="a-ok" name="privacidad" type="checkbox" required><span>Acepto que Elena Fontecha trate mis datos para darme acceso a su comunidad gratuita y escribirme sobre ella, según su <a href="/legales/politica-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+            <button class="btn" id="altaBtn" type="submit">Quiero unirme a la comunidad gratuita</button>
             <p class="msg" id="altaMsg" role="status" aria-live="polite"></p>
           </form>
-          <p class="pase-ya">¿Ya tienes acceso a los recursos? <a id="yaDentro" href="https://formacion.elenafontecha.app/guia/botica-de-navidad">Entra con tu cuenta</a></p>
+          <p class="pase-ya">¿Ya estás en la comunidad? <a id="yaDentro" href="https://formacion.elenafontecha.app/login">Entra con tu cuenta</a></p>
         </div>
         <div class="wish">
           <p>Esta Navidad te deseo muchas cosas bonitas.</p>
@@ -392,7 +392,7 @@ body.is-open{overflow:hidden}
    CONFIGURACIÓN · lo único que hay que tocar para publicar
    ============================================================ */
 const CONFIG = {
-  // Los recursos gratuitos (la formación de Elena) y la lección de la Botica
+  // La comunidad gratuita (la formación de Elena) y la lección de la Botica
   academiaUrl: "https://formacion.elenafontecha.app",
   leccion: "botica-de-navidad",
   // Donde se guarda el registro: el CRM de Elena en HELM
@@ -805,7 +805,7 @@ $("openGift").onclick=async()=>{
   const r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.4,"gold",70);
   await wait(650);msg.classList.add("in");msg.focus({preventScroll:true});
 };
-/* ---------- La invitación: registro y entrada a los recursos gratuitos ----------
+/* ---------- La invitación: registro y entrada a la comunidad ----------
    Guarda a la persona en el CRM de Elena (formulario «botica», embudo
    Leadmagnet) y la lleva a la formación gratuita, a la lección de la Botica,
    con sus datos en el fragmento (#n=…&e=…&t=…&ok=1): allí la cuenta gratis se
@@ -831,7 +831,7 @@ alta.addEventListener("submit",async e=>{
         slug:"elenafontecha",form:"botica",nombre:d.nombre,email:d.email,telefono:d.telefono,origen:"Botica de Navidad",
         respuestas:{frasco:frascos[frascos.length-1]||"",frascos:frascos.join(", ")},
         meta:{origen:"Botica de Navidad (web de Elena)",url:location.href,referrer:document.referrer||"",
-          consentimiento:{aceptado:true,texto:"Acepto que Elena Fontecha trate mis datos para darme acceso a sus recursos gratuitos y escribirme sobre ellos, según su política de privacidad."},...u},...u})}),
+          consentimiento:{aceptado:true,texto:"Acepto que Elena Fontecha trate mis datos para darme acceso a su comunidad gratuita y escribirme sobre ella, según su política de privacidad."},...u},...u})}),
         new Promise(r=>setTimeout(r,6000))]);
     }catch(err){/* La formación también apunta el alta en el CRM: no se pierde. */}
   }
