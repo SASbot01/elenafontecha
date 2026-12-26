@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import './elena/elena.css'
-import { REDES, SKOOL_ABOUT, CENTRO } from './elena/contenido'
+import { REDES, SKOOL_ABOUT } from './elena/contenido'
 import Autodiagnostico from './elena/Autodiagnostico.jsx'
 import Legales from './Legales.jsx'
-import Rueda from './elena/Rueda.jsx'
 import { dos, ir, IcoFlecha } from './elena/comun.jsx'
 
 // Landing de la formación gratuita de Elena (/formacion-gratis/).
 //
 // Habla del lead magnet: las dos clases gratuitas «Si no decides tú, decide tu
-// rutina», los cuadernos de trabajo del Método CENTRO y la comunidad de Skool.
+// rutina», los cuadernos de trabajo y la comunidad de Skool. Sin el logo ni el
+// nombre del Método CENTRO: es la formación de pago.
 // Lleva el mismo autodiagnóstico que la home (mismo formulario de HELM, con
 // origen «Landing formación gratis»), pero al enviarlo no enseña la lectura:
 // lleva a la página «acerca de» de la comunidad en Skool (SKOOL_ABOUT).
@@ -20,14 +20,8 @@ const ANIO = new Date().getFullYear()
 const INCLUYE = [
   ['Clase 1 · El qué y el para qué', 'Qué quieres conservar, qué quieres cambiar y qué valor hay detrás. Con pausas para escribir. 47 minutos.'],
   ['Clase 2 · El cómo', 'Lo que te dices cuando lo piensas, el miedo y la zona de confort, y una acción concreta con fecha. 38 minutos.'],
-  ['Cuadernos de trabajo', 'Once recursos descargables de Elena, ordenados por las letras del Método CENTRO.'],
+  ['Cuadernos de trabajo', 'Once recursos descargables de Elena.'],
   ['La comunidad', 'Las Seis Estaciones, en Skool: un sitio para seguir trabajando con Elena y con personas en tu mismo momento.'],
-]
-
-// Qué pasos del Método CENTRO recorre cada clase.
-const RECORRE = [
-  { clase: 'Clase 1', letras: [0, 1], txt: 'Mirar de frente lo que hoy ocupa tu vida y elegir qué conservar y qué cambiar, sabiendo para qué.' },
-  { clase: 'Clase 2', letras: [3, 4], txt: 'Revisar lo que te frena y convertir lo elegido en un primer paso proporcionado, con fecha y con apoyos.' },
 ]
 
 function useAparecer(ref) {
@@ -53,7 +47,6 @@ function useAparecer(ref) {
 
 export default function FormacionGratis() {
   const raiz = useRef(null)
-  const [activa, setActiva] = useState(0)
   const [conSombra, setConSombra] = useState(false)
   useAparecer(raiz)
 
@@ -63,8 +56,6 @@ export default function FormacionGratis() {
     window.addEventListener('scroll', alScroll, { passive: true })
     return () => window.removeEventListener('scroll', alScroll)
   }, [])
-
-  const e = CENTRO[activa]
 
   return (
     <div className="ef-root" ref={raiz}>
@@ -79,7 +70,7 @@ export default function FormacionGratis() {
       <section className="ef-hero">
         <div className="ef-wrap ef-hero__grid">
           <div className="ef-hero__txt">
-            <p className="ef-eyebrow">Formación gratuita · Método CENTRO</p>
+            <p className="ef-eyebrow">Formación gratuita</p>
             <h1 className="ef-h1">Si no decides tú, <em>decide tu rutina.</em></h1>
             <p className="ef-lead">
               Dos clases gratuitas con Elena Fontecha para revisar qué quieres conservar, qué
@@ -125,47 +116,6 @@ export default function FormacionGratis() {
         </div>
       </section>
 
-      {/* ── El Método CENTRO ─────────────────────────────────────────── */}
-      <section className="ef-section" id="metodo">
-        <div className="ef-wrap">
-          <div className="ef-metodo__head" data-ap>
-            <p className="ef-eyebrow">El método</p>
-            <h2 className="ef-h2">Método <span className="ef-centro-palabra">CENTRO</span>. <em>Un ciclo con la persona en el centro.</em></h2>
-            <p className="ef-p">
-              <strong>C</strong>onocerse, <strong>E</strong>legir tu rumbo, <strong>N</strong>ombrar tus sistemas,{' '}
-              <strong>T</strong>razar tu plan, <strong>R</strong>esolver y actuar y <strong>O</strong>bservar y ajustar.
-              Las dos clases gratuitas recorren cuatro de esas letras.
-            </p>
-          </div>
-          <div className="ef-metodo__grid">
-            <div className="ef-metodo__rueda" data-ap>
-              <Rueda activa={activa} setActiva={setActiva} />
-              <p className="ef-metodo__hint">Pulsa una letra</p>
-            </div>
-            <div data-ap>
-              <div className="ef-est__item is-on">
-                <div className="ef-est__btn" style={{ cursor: 'default' }}>
-                  <span className="ef-est__n">{e.letra}</span>
-                  <span className="ef-est__t">{e.nombre}</span>
-                </div>
-                <div className="ef-est__body">
-                  <p className="ef-est__q">«{e.pregunta}»</p>
-                  <p className="ef-p ef-p--sm">{e.vida}</p>
-                </div>
-              </div>
-              <ul className="ef-recorre">
-                {RECORRE.map((r) => (
-                  <li key={r.clase}>
-                    <p className="ef-mini">{r.clase} · {r.letras.map((k) => CENTRO[k].letra).join(' + ')}</p>
-                    <p>{r.txt}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── Acceso: el mismo autodiagnóstico, que lleva a Skool ─────── */}
       <section className="ef-section ef-section--crema" id="acceso">
         <div className="ef-wrap">
@@ -193,7 +143,7 @@ export default function FormacionGratis() {
         <div className="ef-wrap ef-footer__in">
           <div>
             <a className="ef-wordmark ef-wordmark--pie" href="/">Elena Fontecha</a>
-            <p className="ef-footer__tag">Desarrollo personal y liderazgo · Método CENTRO</p>
+            <p className="ef-footer__tag">Desarrollo personal y liderazgo</p>
           </div>
           <nav className="ef-footer__redes" aria-label="Redes">
             {REDES.map((r) => (
