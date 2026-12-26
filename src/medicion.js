@@ -26,6 +26,11 @@ export function iniciaMedicion(pixel) {
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
+    // Sin los eventos automáticos de Meta: mandarían el texto de cada botón que se
+    // pulsa, y en los autodiagnósticos eso son las respuestas. Solo visita y Lead.
+    window.fbq('set', 'autoConfig', false, pixel)
+    // El autodiagnóstico se abre sin cambiar de página: que no cuente otra visita.
+    window.fbq.disablePushState = true
     window.fbq('init', pixel)
     window.fbq('track', 'PageView')
   }
