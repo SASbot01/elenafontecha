@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONTACTO_HORAS, ACADEMIA } from './contenido.js'
 import {
-  DECIDE, DIMENSIONES, PREGUNTAS, MAX_DIMENSION, MAX_TOTAL, Y_AHORA, SOBRE, resultadoDecide, respuestasDecide,
+  DECIDE, DIMENSIONES, PREGUNTAS, MAX_DIMENSION, MAX_TOTAL, Y_AHORA, resultadoDecide, respuestasDecide,
 } from './decide.js'
-import { dos, enLista, IcoCheck, IcoFlecha, IcoAtras } from './comun.jsx'
+import { dos, IcoFlecha, IcoAtras } from './comun.jsx'
 import Contacto, { mandarLead, SIN_CONTACTO } from './Contacto.jsx'
 
 // El formulario del embudo: el lead magnet de Elena, «¿Quién decide realmente
 // cómo vives?», hecho asistente. Una afirmación por pantalla, del 1 al 5 (al
-// se elige y se pasa con «Continuar»); después, el contacto; y al enviar, en
-// la misma pantalla, su resultado: el total, lo que dice de ella el tramo en
-// el que cae, los cuatro subtotales y el aviso de que el equipo de Elena
-// contacta en CONTACTO_HORAS horas. Sin más botones: ese es el siguiente paso.
+// se elige y se pasa con «Continuar»); después, el contacto; y al enviar, directa
+// a la formación gratuita de Elena, con su resultado arriba del todo (el total, el
+// tramo en el que cae, los cuatro subtotales y el aviso de que el equipo de Elena
+// contacta en CONTACTO_HORAS horas). Aquí no se pinta: se veía un segundo y saltaba.
 //
 // Preguntas, etiquetas, tramos y textos son los del PDF de Elena y viven en
 // decide.js. El lead entra en el CRM por el formulario «decide» de HELM.
@@ -25,9 +25,9 @@ export default function Decide({ onSalir, origen: origenLanding }) {
   const [r, setR] = useState({})
   const [i, setI] = useState(0) // 0…N-1 = afirmaciones · N = contacto
   const [datos, setDatos] = useState(SIN_CONTACTO)
-  const [estado, setEstado] = useState('form') // form | enviando | ok | error
+  const [estado, setEstado] = useState('form') // form | enviando | abriendo | error
   const [error, setError] = useState('')
-  const [resultado, setResultado] = useState(null)
+  const [destino, setDestino] = useState('') // la formación, con su resultado
   const tarjeta = useRef(null)
   const titulo = useRef(null)
   const tocado = useRef(false)
@@ -43,7 +43,15 @@ export default function Decide({ onSalir, origen: origenLanding }) {
     titulo.current?.focus({ preventScroll: true })
     const top = tarjeta.current?.getBoundingClientRect().top ?? 0
     if (top < 60) tarjeta.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [i, estado])
+  }, [i])
+
+  // Si vuelve atrás desde la formación, el navegador puede enseñar esta página tal
+  // como quedó: que no siga diciendo «Abriendo tu resultado…».
+  useEffect(() => {
+    const alVolver = (e) => { if (e.persisted) { setEstado('form'); setDestino('') } }
+    window.addEventListener('pageshow', alVolver)
+    return () => window.removeEventListener('pageshow', alVolver)
+  }, [])
 
   const siguiente = () => { tocado.current = true; setI((x) => Math.min(N, x + 1)) }
   const atras = () => { tocado.current = true; setI((x) => Math.max(0, x - 1)) }
@@ -56,7 +64,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
   const completo = PREGUNTAS.every((q) => r[q.key] >= 1)
 
   async function enviar(contacto) {
-    if (estado === 'enviando') return
+    if (estado === 'enviando' || estado === 'abriendo') return
     // No debería pasar (al contacto se llega respondiendo), pero sin las doce
     // no hay resultado: se vuelve a la primera que falte.
     if (!completo) {
@@ -75,91 +83,26 @@ export default function Decide({ onSalir, origen: origenLanding }) {
         respuestas: respuestasDecide(r),
         perfil: `${res.total}/${MAX_TOTAL} · ${res.tramo.titulo}`,
       })
-      tocado.current = true
-      setResultado(res)
-      setEstado('ok')
       // Directa a la formación de Elena: entra sola (ya aceptó la privacidad aquí)
       // y ve arriba su resultado. Datos y resultado van en el fragmento, que no viaja al servidor.
-      window.location.assign(urlAcademiaCon(res, contacto))
+      const url = urlAcademiaCon(res, contacto)
+      setDestino(url)
+      setEstado('abriendo')
+      window.location.replace(url)
     } catch {
       setEstado('error')
       setError('No hemos podido enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.')
     }
   }
 
-  const primerNombre = datos.nombre.trim().split(/\s+/)[0] || ''
   // La formación de Elena (su academia): se entra con los datos y el resultado en el fragmento.
   function urlAcademiaCon(res, contacto) {
     const r = {
-      t: res.total, m: MAX_TOTAL, ti: res.tramo.titulo, tx: res.tramo.texto, y: Y_AHORA,
+      t: res.total, m: MAX_TOTAL, h: CONTACTO_HORAS, ti: res.tramo.titulo, tx: res.tramo.texto, y: Y_AHORA,
       d: res.subtotales.map((s) => ({ n: s.nombre, q: s.pregunta, p: s.puntos, m: MAX_DIMENSION, b: res.bajas.some((b) => b.key === s.key) })),
     }
     const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(r)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-    return `${ACADEMIA}/#${new URLSearchParams({ n: contacto.nombre, e: contacto.email, t: contacto.telefono, ok: '1', r: b64 })}`
-  }
-
-  // ── Tras el formulario: su resultado ───────────────────────────────────────
-  if (estado === 'ok' && resultado) {
-    const { subtotales, total, tramo, bajas } = resultado
-    return (
-      <div className="ef-card ef-res" ref={tarjeta}>
-        <span className="ef-res__marca"><IcoCheck /></span>
-        <p className="ef-eyebrow ef-res__hola">Gracias{primerNombre ? `, ${primerNombre}` : ''}</p>
-
-        {/* 1 · El total y lo que dice el tramo en el que cae */}
-        <div className="ef-dec__total">
-          <p className="ef-mini">Tu resultado</p>
-          <p className="ef-dec__num" aria-label={`${total} puntos de ${MAX_TOTAL}`}>
-            <strong>{total}</strong><span> / {MAX_TOTAL}</span>
-          </p>
-        </div>
-        <h3 className="ef-h3" ref={titulo} tabIndex={-1}>{tramo.titulo}</h3>
-        <p className="ef-p">{tramo.texto}</p>
-
-        {/* 2 · Las cuatro dimensiones */}
-        <div className="ef-dec__dims">
-          <p className="ef-mini">Tus cuatro dimensiones</p>
-          <ul>
-            {subtotales.map((s) => {
-              const baja = bajas.some((b) => b.key === s.key)
-              return (
-                <li key={s.key} className={baja ? 'is-baja' : undefined}>
-                  <div className="ef-dec__dim">
-                    <p className="ef-dec__dn">{s.nombre}</p>
-                    <p className="ef-dec__dp">{s.puntos} <span>/ {MAX_DIMENSION}</span></p>
-                  </div>
-                  <div className="ef-dec__barra" aria-hidden="true">
-                    <span style={{ width: `${Math.round((s.puntos / MAX_DIMENSION) * 100)}%` }} />
-                  </div>
-                  <p className="ef-dec__dq">{s.pregunta}</p>
-                </li>
-              )
-            })}
-          </ul>
-          {bajas.length ? (
-            <p className="ef-res__dim">
-              {bajas.length === 1 ? 'La dimensión con menos puntos: ' : 'Las dimensiones con menos puntos: '}
-              <strong>{enLista(bajas.map((b) => b.nombre.toLowerCase()))}</strong>.
-            </p>
-          ) : null}
-        </div>
-
-        {/* 3 · Qué pasa ahora */}
-        <div className="ef-res__lectura">
-          <p className="ef-mini">¿Y ahora?</p>
-          {Y_AHORA.map((t) => <p className="ef-p ef-dec__carta" key={t}>{t}</p>)}
-          <p className="ef-dec__firma">— Elena</p>
-        </div>
-        <div className="ef-res__contacto">
-          <p>
-            Elena ya tiene tus respuestas. <strong>En menos de {CONTACTO_HORAS} horas</strong>, el equipo de
-            Elena Fontecha se pondrá en contacto contigo.
-          </p>
-          </div>
-
-        <div className="ef-dec__sobre"><p className="ef-dec__sobre-t">Sobre este documento</p><p>{SOBRE}</p></div>
-      </div>
-    )
+    return `${ACADEMIA}/gratis#${new URLSearchParams({ n: contacto.nombre, e: contacto.email, t: contacto.telefono, ok: '1', r: b64 })}`
   }
 
   // ── Asistente ──────────────────────────────────────────────────────────────
@@ -175,7 +118,7 @@ export default function Decide({ onSalir, origen: origenLanding }) {
 
       <div className="ef-wiz__paso" key={enContacto ? '__contacto' : actual.key}>
         {enContacto ? (
-          <Contacto titulo={titulo} valores={datos} onCambio={setDatos} enviando={estado === 'enviando'} error={error} onEnviar={enviar} onAtras={atras} />
+          <Contacto titulo={titulo} valores={datos} onCambio={setDatos} enviando={estado === 'enviando'} abriendo={destino} error={error} onEnviar={enviar} onAtras={atras} />
         ) : (
           <>
             <p className="ef-dec__donde">

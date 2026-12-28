@@ -435,6 +435,9 @@
 .ef-opt--escala:hover .ef-opt__num{ border-color:var(--burdeos); }
 .ef-opt--escala.is-sel .ef-opt__num{ background:var(--burdeos); border-color:var(--burdeos); color:#fff; }
 .ef-dec__nav{ margin-top:6px; }
+/* El enlace de reserva sale solo si la formación tarda en abrirse. */
+.ef-nota--tarde{ visibility:hidden; animation:ef-tarde 0s 5s forwards; }
+@keyframes ef-tarde{ to{ visibility:visible; } }
 /* El resultado: total, tramo y las cuatro dimensiones */
 .ef-dec__total{ margin:6px 0 18px; }
 .ef-dec__total .ef-mini{ margin-bottom:2px; }

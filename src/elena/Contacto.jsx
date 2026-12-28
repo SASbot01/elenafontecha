@@ -45,7 +45,8 @@ export const SIN_CONTACTO = { nombre: '', email: '', telefono: '', consent: fals
 // `valores` y `onCambio`: lo escrito, que guarda el autodiagnóstico para que no se
 // pierda si vuelve a revisar sus respuestas (se empieza con SIN_CONTACTO).
 // `titulo`: ref del encabezado, para llevarle el foco al llegar a este paso.
-export default function Contacto({ titulo, valores, onCambio, enviando, error, onEnviar, onAtras }) {
+// `abriendo`: ya enviado, la dirección a la que va; el enlace es por si no se abre solo.
+export default function Contacto({ titulo, valores, onCambio, enviando, abriendo, error, onEnviar, onAtras }) {
   const { nombre, email, telefono, consent } = valores
   const cambia = (clave, v) => onCambio((prev) => ({ ...prev, [clave]: v }))
   const [intento, setIntento] = useState(false) // pulsó enviar con algo sin rellenar
@@ -69,7 +70,7 @@ export default function Contacto({ titulo, valores, onCambio, enviando, error, o
 
   function enviar(e) {
     e.preventDefault()
-    if (enviando) return
+    if (enviando || abriendo) return
     if (faltan.length) {
       setIntento(true)
       document.getElementById(faltan[0].id)?.focus()
@@ -113,12 +114,13 @@ export default function Contacto({ titulo, valores, onCambio, enviando, error, o
           <a href={PRIVACIDAD} target="_blank" rel="noopener noreferrer">política de privacidad</a>.
         </span>
       </label>
-      <button className="ef-btn ef-btn--full" type="submit" disabled={enviando}>
-        {enviando ? 'Enviando…' : <>Ver mi resultado <IcoFlecha /></>}
+      <button className="ef-btn ef-btn--full" type="submit" disabled={enviando || Boolean(abriendo)}>
+        {abriendo ? 'Abriendo tu resultado…' : enviando ? 'Enviando…' : <>Ver mi resultado <IcoFlecha /></>}
       </button>
       {intento && faltan.length ? (
         <p className="ef-falta" role="alert">Para enviarlo te falta: {enLista(faltan.map((f) => f.txt))}.</p>
       ) : null}
+      {abriendo ? <p className="ef-nota ef-nota--tarde">¿No se abre? <a href={abriendo}>Ver mi resultado</a></p> : null}
       {error ? <p className="ef-error" role="alert">{error}</p> : null}
       <p className="ef-nota">Tus respuestas las lee Elena. No se comparten con terceros.</p>
       <div className="ef-wiz__nav ef-dec__nav">
