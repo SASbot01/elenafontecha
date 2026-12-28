@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import './larga.css'
 import {
   VIDEO_SRC, VIDEO_POSTER, VIDEO_MINUTOS, VIDEO_EMBED, REDES, PREGUNTA_GANCHO,
-  PARA_TI, NO_ES_PARA_TI, CENTRO, METODO, DIMENSIONES, CIFRAS, CREDENCIALES, TRAYECTORIA, PASOS, FAQ,
+  PARA_TI, NO_ES_PARA_TI, CENTRO, METODO, DIMENSIONES, CIFRAS, CREDENCIALES, TRAYECTORIA, TE_LLEVAS, FAQ,
 } from './contenido.js'
 import Autodiagnostico from './Autodiagnostico.jsx'
 import Legales from '../Legales.jsx'
-import Rueda from '../elena/Rueda.jsx'
+import LogoCentro, { Isotipo } from '../elena/LogoCentro.jsx'
 import { Diferente, Ofrezco } from '../elena/Propuesta.jsx'
-import { dos, ir, IcoPlay, IcoCheck, IcoFlecha } from '../elena/comun.jsx'
+import { ir, IcoPlay, IcoCheck, IcoFlecha } from '../elena/comun.jsx'
 
 // Web larga de Elena Fontecha, en la raíz de elenafontecha.com: la que explica
 // el método con detalle (va en la bio de Instagram). El embudo corto, con un
@@ -164,7 +164,7 @@ export default function ElenaLarga() {
       <header className={`ef-header${conSombra ? ' is-sombra' : ''}`}>
         <div className="ef-wrap ef-header__in">
           <button type="button" className="ef-wordmark" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            Elena Fontecha
+            <Isotipo /> Elena Fontecha
           </button>
           <nav className="ef-nav" aria-label="Secciones">
             <button type="button" onClick={() => ir('video')}>El vídeo</button>
@@ -337,8 +337,8 @@ export default function ElenaLarga() {
           </div>
           <div className="ef-metodo__grid">
             <div className="ef-metodo__rueda" data-ap>
-              <Rueda activa={activa} setActiva={setActiva} />
-              <p className="ef-metodo__hint">Pulsa una letra</p>
+              <LogoCentro activa={activa} setActiva={setActiva} />
+              <p className="ef-metodo__hint">Pulsa un paso</p>
             </div>
             <ol className="ef-est" data-ap>
               {CENTRO.map((est, i) => {
@@ -434,27 +434,28 @@ export default function ElenaLarga() {
       {/* ── Qué me hace diferente + Por qué yo (de su web antigua) ───── */}
       <Diferente onCta={() => ir('diagnostico')} />
 
-      {/* ── Cómo empieza + autodiagnóstico ───────────────────────────── */}
+      {/* ── Qué se lleva + autodiagnóstico ───────────────────────────── */}
       <section className="ef-section" id="diagnostico">
         <div className="ef-wrap">
           <div className="ef-centro" data-ap>
-            <p className="ef-eyebrow">Cómo empieza</p>
-            <h2 className="ef-h2">Tres pasos. <em>El primero, ahora.</em></h2>
+            <p className="ef-eyebrow">Empieza aquí</p>
+            <h2 className="ef-h2">En menos de dos minutos, tu autodiagnóstico <em>para romper tu cuello de botella.</em></h2>
+            <p className="ef-p">
+              Ves qué te está frenando hoy y qué mover primero para poder avanzar en las próximas semanas.
+            </p>
           </div>
-          <ol className="ef-pasos" data-ap>
-            {PASOS.map(([t, d], i) => (
+          <ul className="ef-pasos ef-pasos--iguales" data-ap>
+            {TE_LLEVAS.map(([t, d]) => (
               <li key={t}>
-                <span className="ef-pasos__n">{dos(i + 1)}</span>
                 <p className="ef-pasos__t">{t}</p>
                 <p className="ef-pasos__d">{d}</p>
               </li>
             ))}
-          </ol>
+          </ul>
 
           <div className="ef-form-grid">
             <aside className="ef-form-aside" data-ap>
               <img src={`${IMG}/arco-4x5.webp`} alt="Elena Fontecha" loading="lazy" width="720" height="900" />
-              <p className="ef-form-aside__tag"><span className="ef-tag">Esto es una foto, no una sentencia.</span></p>
             </aside>
 
             <div id="diagnostico-tarjeta">

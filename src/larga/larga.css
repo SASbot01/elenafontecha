@@ -125,6 +125,7 @@
 .ef-header.is-sombra{ border-bottom-color:var(--linea); box-shadow:0 10px 30px -24px rgba(79,24,40,.35); }
 .ef-header__in{ display:flex; align-items:center; justify-content:space-between; gap:24px; height:68px; }
 .ef-wordmark{
+  display:inline-flex; align-items:center; gap:12px;
   background:none; border:0; padding:0; cursor:pointer;
   font-weight:600; letter-spacing:.22em; text-transform:uppercase; font-size:14px; color:var(--burdeos);
 }
@@ -238,24 +239,25 @@
 /* ── El Método CENTRO ──────────────────────────────────────────────────────── */
 .ef-metodo__head{ max-width:760px; }
 .ef-metodo__grid{ display:grid; grid-template-columns:.95fr 1.05fr; gap:72px; align-items:center; margin-top:60px; }
-.ef-rueda{ display:block; width:100%; max-width:470px; margin:0 auto; overflow:visible; }
-.ef-rueda__arco{ fill:none; stroke:var(--linea-2); stroke-width:1.5; }
-.ef-rueda__punta{ fill:none; stroke:var(--burdeos); stroke-width:1.6; opacity:.55; stroke-linecap:round; stroke-linejoin:round; }
-.ef-rueda__centro{ fill:var(--rosa); }
-.ef-rueda__anillo{ fill:none; stroke:#fff; stroke-width:1.2; stroke-dasharray:2 6; }
-.ef-rueda__eyebrow{ font-size:11px; font-weight:700; letter-spacing:.24em; fill:var(--burdeos); }
-.ef-rueda__dim{ font-size:15px; font-weight:500; fill:var(--tinta); }
-.ef-rueda__social{ font-size:12px; font-weight:500; fill:var(--apagado); }
-.ef-rueda__nodo{ cursor:pointer; outline:none; }
-.ef-rueda__nodo circle{ fill:#fff; stroke:var(--burdeos); stroke-width:1.5; transition:fill .2s, stroke-width .2s; }
-.ef-rueda__nodo text{ font-size:13px; font-weight:700; letter-spacing:.04em; fill:var(--burdeos); transition:fill .2s; pointer-events:none; }
-.ef-rueda__figura{ fill:var(--burdeos); }
-.ef-rueda__nodo text.ef-rueda__letra{ font-size:20px; letter-spacing:0; }
+.ef-logo{ display:block; width:100%; max-width:560px; margin:0 auto; overflow:visible; }
+.ef-logo__tinta{ fill:var(--tinta); }
+.ef-logo__burdeos{ fill:var(--burdeos); }
+.ef-logo__firma{ fill:var(--tinta-2); }
+.ef-logo__aro{ fill:none; stroke:#D9A3B1; stroke-width:5; }
+.ef-logo__flecha{ fill:#D9A3B1; }
+.ef-logo__paso{ cursor:pointer; outline:none; }
+.ef-logo__caja, .ef-logo__toque{ fill:transparent; }
+.ef-logo__caja{ transition:fill .2s; }
+.ef-logo__punto{ fill:var(--burdeos); transform-box:fill-box; transform-origin:center; transition:transform .25s; }
+.ef-logo__inicial{ fill:#B04A67; }
+.ef-logo__resto{ fill:var(--tinta); transition:fill .2s; }
+.ef-logo__paso:hover .ef-logo__resto, .ef-logo__paso.is-on .ef-logo__resto{ fill:var(--burdeos); }
+.ef-logo__paso.is-on .ef-logo__caja{ fill:var(--rosa); }
+.ef-logo__paso.is-on .ef-logo__punto{ transform:scale(1.7); }
+.ef-logo__paso:focus-visible .ef-logo__caja{ stroke:var(--burdeos); stroke-width:4; }
+.ef-isotipo{ flex:none; width:38px; height:38px; }
+.ef-isotipo__aro{ fill:none; stroke:#D9A3B1; stroke-width:20; }
 .ef-centro-palabra{ letter-spacing:.04em; }
-.ef-rueda__nodo:hover circle{ fill:var(--rosa); }
-.ef-rueda__nodo:focus-visible circle{ stroke-width:3.5; }
-.ef-rueda__nodo.is-on circle{ fill:var(--burdeos); }
-.ef-rueda__nodo.is-on text{ fill:#fff; }
 .ef-metodo__hint{ text-align:center; margin:18px 0 0; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--apagado); }
 
 .ef-est{ list-style:none; margin:0; padding:0; }
@@ -306,6 +308,8 @@
 .ef-pasos{ list-style:none; padding:0; margin:52px 0 72px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
 .ef-pasos li{ border-top:2px solid var(--linea-2); padding-top:24px; }
 .ef-pasos li:first-child{ border-top-color:var(--burdeos); }
+.ef-pasos--iguales li{ border-top-color:var(--burdeos); }
+.ef-pasos--iguales .ef-pasos__t{ margin-top:0; }
 .ef-pasos__n{ font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--burdeos); }
 .ef-pasos__t{ margin:12px 0 6px; font-size:18px; font-weight:600; color:var(--tinta); }
 .ef-pasos__d{ margin:0; font-size:15px; line-height:1.65; color:var(--tinta-2); }
@@ -314,7 +318,6 @@
 .ef-form-grid{ display:grid; grid-template-columns:.78fr 1.22fr; gap:56px; align-items:start; }
 .ef-form-aside{ position:sticky; top:100px; }
 .ef-form-aside img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:2px; }
-.ef-form-aside__tag{ position:absolute; left:-20px; bottom:30px; margin:0; max-width:90%; }
 
 .ef-card{
   background:var(--papel); border:1px solid var(--linea); padding:48px;
@@ -480,7 +483,7 @@
   .ef-split{ grid-template-columns:1fr; gap:40px; }
   .ef-split__a{ position:static; }
   .ef-metodo__grid{ grid-template-columns:1fr; gap:40px; }
-  .ef-rueda{ max-width:380px; }
+  .ef-logo{ max-width:480px; }
   .ef-autor{ grid-template-columns:1fr; gap:48px; }
   .ef-autor__foto{ max-width:420px; margin:0 auto; }
   .ef-autor__pie{ left:-12px; }
@@ -493,7 +496,7 @@
   .ef-section{ padding:68px 0; }
   .ef-oscuro, .ef-final{ padding:76px 0; }
   .ef-header__in{ height:60px; }
-  .ef-wordmark{ font-size:12.5px; letter-spacing:.18em; }
+  .ef-wordmark{ font-size:12.5px; letter-spacing:.18em; line-height:1.3; text-align:left; gap:10px; }
   .ef-hero__ctas .ef-btn{ flex:1 1 100%; }
   .ef-hero__bloque{ inset:22px -12px -16px 22px; }
   .ef-hero__tag{ left:-8px; bottom:24px; max-width:88%; }

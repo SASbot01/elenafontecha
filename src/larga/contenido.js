@@ -127,10 +127,11 @@ export const CREDENCIALES = [
 
 export const TRAYECTORIA = ['PortAventura', 'Servihabitat', 'Haya Real Estate', 'Elara Asociados', 'Fundación Mare Terra']
 
-export const PASOS = [
-  ['Respondes el autodiagnóstico', 'Unas preguntas que se adaptan a ti o a tu empresa. Unos cinco minutos.'],
-  ['Elena lo lee personalmente', 'No es un algoritmo ni un equipo: lo lee ella, antes de hablar contigo.'],
-  ['Una primera conversación, gratuita', 'Para entender tu momento y decidir si tiene sentido seguir, y si ella es la persona adecuada.'],
+// Qué se lleva quien hace el autodiagnóstico. No son pasos: van sin numerar (Alex, 28-dic-2026).
+export const TE_LLEVAS = [
+  ['Ves dónde está el atasco', 'Unas preguntas que se adaptan a ti o a tu empresa, y tu lectura al terminar. Sin respuestas correctas.'],
+  ['Elena lee lo que respondes', 'Ella misma, antes de hablar contigo. Ni un algoritmo ni un equipo.'],
+  ['Sabes qué mover primero', 'Una primera conversación gratuita, para decidir por dónde avanzar en las próximas semanas.'],
 ]
 
 export const FAQ = [
