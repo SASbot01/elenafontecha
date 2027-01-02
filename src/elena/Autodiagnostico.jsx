@@ -83,7 +83,8 @@ function Agenda({ url, primerNombre, onVolver }) {
 
 // Props opcionales:
 // - onSalir: «Atrás» en la primera pregunta (la landing lo usa para volver al vídeo).
-// - destino: al enviar, en vez de la lectura, se lleva a la persona ahí
+// - destino: al enviar, en vez de la lectura, se lleva a la persona ahí (una dirección,
+//   o una función que la da con sus datos)
 //   (landing de la formación gratis).
 // - origen: etiqueta de origen del lead en el CRM.
 // - tipo: la respuesta a la puerta ya dada (TIPO_EMPRESA en la landing, donde se
@@ -107,6 +108,7 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
   const tocado = useRef(false)
   const avanzando = useRef(false)
 
+  const alli = typeof destino === 'function' ? destino({ nombre: nombre.trim(), email: email.trim(), telefono: telefono.trim() }) : destino
   const rama = ramaDe(r)
   const preguntas = preguntasVisibles(r)
   const pasos = rama ? [...preguntas, CONTACTO] : preguntas
@@ -221,7 +223,7 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
       tocado.current = true
       setResultado({ rama, ...diag })
       setEstado('ok')
-      if (destino) setTimeout(() => { window.location.href = destino }, 1400)
+      if (destino) setTimeout(() => { window.location.href = alli }, 1400)
     } catch {
       setEstado('error')
       setError('No hemos podido enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.')
@@ -237,9 +239,9 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
       <div className="ef-card ef-res" ref={tarjeta}>
         <span className="ef-res__marca"><IcoCheck /></span>
         <p className="ef-eyebrow ef-res__hola">Gracias{primerNombre ? `, ${primerNombre}` : ''}</p>
-        <h3 className="ef-h3" ref={titulo} tabIndex={-1}>Te llevamos a la formación gratuita…</h3>
+        <h3 className="ef-h3" ref={titulo} tabIndex={-1}>Te llevamos a la comunidad gratuita…</h3>
         <p className="ef-p">Elena leerá tus respuestas. Si la página no cambia en unos segundos, entra desde aquí:</p>
-        <a className="ef-btn ef-btn--full ef-res__cta" href={destino}>Entrar en la comunidad <IcoFlecha /></a>
+        <a className="ef-btn ef-btn--full ef-res__cta" href={alli}>Entrar en la comunidad gratuita <IcoFlecha /></a>
       </div>
     )
   }
@@ -385,7 +387,7 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
             <h3 className="ef-wiz__q" ref={titulo} tabIndex={-1}>
               {destino ? '¿Dónde te enviamos el siguiente paso?' : rama === 'empresa' ? 'Vuestra orientación está lista.' : 'Tu lectura está lista.'}
             </h3>
-            <p className="ef-wiz__sub">{destino ? 'Al enviarlo entrarás en la formación gratuita, en la comunidad de Elena.' : 'Déjanos tus datos y la verás al momento.'}</p>
+            <p className="ef-wiz__sub">{destino ? 'Al enviarlo entrarás en la comunidad gratuita de Elena.' : 'Déjanos tus datos y la verás al momento.'}</p>
             <div className="ef-datos">
               <div className="ef-field">
                 <label htmlFor="ef-nombre">Nombre</label>
@@ -426,7 +428,7 @@ export default function Autodiagnostico({ onSalir, destino, origen: origenLandin
               </span>
             </label>
             <button className="ef-btn ef-btn--full" type="submit" disabled={estado === 'enviando'}>
-              {estado === 'enviando' ? 'Enviando…' : <>{destino ? 'Entrar en la formación' : 'Ver mi lectura'} <IcoFlecha /></>}
+              {estado === 'enviando' ? 'Enviando…' : <>{destino ? 'Entrar en la comunidad gratuita' : 'Ver mi lectura'} <IcoFlecha /></>}
             </button>
             {intento && faltan.length ? (
               <p className="ef-falta" role="alert">Para enviarlo te falta: {enLista(faltan.map((f) => f.txt))}.</p>

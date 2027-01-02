@@ -141,7 +141,7 @@ export default function Cuaderno({ auto, onSalir, origen }) {
     const res = resultado
     const nombre = datos.nombre.trim().split(/\s+/)[0] || ''
     const bajas = (res.dims || []).filter((d) => d.baja)
-    // Entra sola en la formación gratuita: ya ha aceptado la privacidad aquí. Los
+    // Entra sola en la comunidad gratuita: ya ha aceptado la privacidad aquí. Los
     // datos van en el fragmento, que no viaja al servidor.
     const academia = `${ACADEMIA}/#${new URLSearchParams({ n: datos.nombre.trim(), e: datos.email.trim(), t: datos.telefono.trim(), ok: '1' })}`
     return (
@@ -202,9 +202,9 @@ export default function Cuaderno({ auto, onSalir, origen }) {
           </p>
         </div>
         <div className="ef-res__paso">
-          <p className="ef-res__paso-t">Mientras tanto, tienes dentro su formación gratuita</p>
-          <p className="ef-res__paso-d">Sus clases y sus cuadernos de trabajo. Entras con los datos que acabas de dejar.</p>
-          <a className="ef-btn ef-btn--full" href={academia}>Entrar en la formación <IcoFlecha /></a>
+          <p className="ef-res__paso-t">Mientras tanto, ya tienes abierta su comunidad gratuita</p>
+          <p className="ef-res__paso-d">Sus clases, sus herramientas y sus lecturas. Entras con los datos que acabas de dejar.</p>
+          <a className="ef-btn ef-btn--full" href={academia}>Entrar en la comunidad gratuita <IcoFlecha /></a>
         </div>
         <div className="ef-dec__sobre"><p className="ef-dec__sobre-t">Sobre este documento</p><p>{auto.n === 7 ? SOBRE_CON_FECHA : SOBRE}</p></div>
       </div>
